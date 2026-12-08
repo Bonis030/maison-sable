@@ -1,0 +1,2954 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MAISON SABLE — Old Money Botanical Café</title>
+
+  <!-- Google Fonts: Cormorant Garamond & Manrope -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Supabase JS v2 CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <!-- Custom Dark Botanical Luxury Palette -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            emeraldDeep: '#0F1C15',
+            emeraldVelvet: '#16261D',
+            espressoDeep: '#1B1410',
+            espressoCard: '#251B16',
+            parchment: '#E3D5C1',
+            sandMuted: '#CBB99F',
+            antiqueGold: '#C5A572',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Manrope"', 'system-ui', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* =========================================
+       BASE DARK BOTANICAL LUXURY THEME
+       (Zero harsh white #FFFFFF anywhere)
+    ========================================= */
+    :root {
+      --emerald-deep: #0F1C15;
+      --emerald-velvet: #16261D;
+      --espresso-deep: #1B1410;
+      --espresso-card: #251B16;
+      --parchment: #E3D5C1;
+      --sand-muted: #CBB99F;
+      --antique-gold: #C5A572;
+    }
+
+    html, body {
+      overflow-x: clip;
+    }
+
+    body {
+      background-color: var(--emerald-deep);
+      color: var(--parchment);
+      font-family: 'Manrope', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.preloader-lock {
+      overflow: hidden;
+    }
+
+    /* Fluid Layout Container */
+    .fluid-container {
+      width: 100%;
+      max-width: min(1360px, 92vw);
+      margin-inline: auto;
+    }
+
+    /* Subtle Film Grain Overlay */
+    .film-grain {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 90;
+      opacity: 0.04;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    /* Custom Dark Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--emerald-deep);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(197, 165, 114, 0.35);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(197, 165, 114, 0.65);
+    }
+
+    /* Glassmorphism Panels with Antique Gold Hairline */
+    .glass-dark {
+      background: rgba(22, 38, 29, 0.58);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(197, 165, 114, 0.2);
+    }
+    .glass-espresso {
+      background: rgba(37, 27, 22, 0.65);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(197, 165, 114, 0.2);
+    }
+
+    /* =========================================
+       ARCHED & OVAL EDITORIAL FRAMES
+    ========================================= */
+    .arch-frame {
+      position: relative;
+      width: 100%;
+      max-width: clamp(260px, 34vw, 440px);
+      aspect-ratio: 3 / 4;
+      border-radius: 999px 999px 0 0;
+      overflow: hidden;
+      align-self: center;
+      justify-self: center;
+      border: 1px solid rgba(197, 165, 114, 0.35);
+    }
+    .arch-frame::after {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border-radius: 999px 999px 0 0;
+      border: 1px solid rgba(197, 165, 114, 0.35);
+      pointer-events: none;
+      z-index: 2;
+    }
+    .arch-frame > img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+    .oval-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      border-radius: 9999px;
+      overflow: hidden;
+      border: 1px solid rgba(197, 165, 114, 0.3);
+    }
+    .oval-frame > img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+    .img-fallback-dark {
+      background: radial-gradient(circle at 30% 25%, #2D211A 0%, #1B1410 55%, #0F1C15 100%);
+    }
+
+    /* Fluid Hero & Typography Scaling */
+    .hero-section {
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      padding-top: clamp(5.5rem, 10svh, 8.5rem);
+      padding-bottom: clamp(3rem, 7svh, 6rem);
+    }
+    .hero-title {
+      font-size: clamp(2.65rem, 5.4vw, 4.9rem);
+      line-height: 1.02;
+    }
+    .hero-arch-wrap {
+      position: relative;
+      width: 100%;
+      max-width: clamp(260px, 34vw, 430px);
+      align-self: center;
+      justify-self: center;
+    }
+
+    /* =========================================
+       MULTI-ASPECT-RATIO RESPONSIVE MEDIA RULES
+       (16:9, 16:10, 4:3, 1:1, Portrait, Short Landscape)
+    ========================================= */
+    @media (min-aspect-ratio: 16/10) {
+      .hero-arch-wrap .arch-frame {
+        max-height: 74svh;
+        width: auto;
+        margin-inline: auto;
+      }
+      .hero-section {
+        padding-top: clamp(5rem, 8svh, 7rem);
+        padding-bottom: clamp(2.5rem, 5svh, 4.5rem);
+      }
+    }
+
+    @media (max-aspect-ratio: 4/3) and (min-aspect-ratio: 4/5) {
+      .hero-arch-wrap {
+        max-width: clamp(260px, 42vw, 380px);
+      }
+      .hero-arch-wrap .arch-frame {
+        max-width: clamp(260px, 42vw, 380px);
+        max-height: 62svh;
+      }
+      header nav {
+        gap: 0.5rem !important;
+        white-space: nowrap;
+      }
+    }
+
+    @media (max-aspect-ratio: 4/5), (max-width: 768px) {
+      .hero-section {
+        min-height: auto;
+        padding-top: 6.5rem;
+        padding-bottom: 4.5rem;
+      }
+      .hero-arch-wrap {
+        max-width: min(360px, 84vw);
+        margin-inline: auto;
+      }
+      .hero-arch-wrap .arch-frame {
+        max-width: 100%;
+      }
+    }
+
+    @media (max-height: 540px) and (orientation: landscape) {
+      header > div {
+        height: 3.75rem !important;
+      }
+      .hero-section {
+        min-height: 100svh;
+        padding-top: 4.75rem;
+        padding-bottom: 2.5rem;
+      }
+      .hero-title {
+        font-size: clamp(2rem, 4.5vw, 3rem);
+      }
+      .hero-arch-wrap .arch-frame {
+        max-height: 70svh;
+        width: auto;
+        margin-inline: auto;
+      }
+    }
+
+    @media (hover: none) {
+      .spotlight-card::before {
+        display: none !important;
+      }
+      .spotlight-card:hover {
+        transform: none;
+      }
+    }
+
+    /* =========================================
+       CINEMATIC COFFEE-POUR PRELOADER (SPLIT CURTAIN)
+    ========================================= */
+    #preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #preloader.curtain-open {
+      pointer-events: none;
+    }
+    .curtain-panel {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 50.5%;
+      background: #0F1C15;
+      transition: transform 0.95s cubic-bezier(0.77, 0, 0.175, 1);
+      will-change: transform;
+      z-index: 1;
+    }
+    .curtain-top {
+      top: 0;
+      background: linear-gradient(180deg, #0B1510 0%, #0F1C15 100%);
+      border-bottom: 1px solid rgba(197, 165, 114, 0.45);
+    }
+    .curtain-bottom {
+      bottom: 0;
+      background: linear-gradient(0deg, #0B1510 0%, #0F1C15 100%);
+      border-top: 1px solid rgba(197, 165, 114, 0.45);
+    }
+    #preloader.curtain-open .curtain-top {
+      transform: translateY(-102%);
+    }
+    #preloader.curtain-open .curtain-bottom {
+      transform: translateY(102%);
+    }
+    .preloader-stage {
+      position: relative;
+      z-index: 5;
+      transition: opacity 0.45s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #preloader.stage-fade .preloader-stage {
+      opacity: 0;
+      transform: scale(0.95) translateY(-12px);
+    }
+
+    /* Coffee stream shimmer & wave */
+    @keyframes streamShimmer {
+      0% { stroke-dashoffset: 0; }
+      100% { stroke-dashoffset: -36; }
+    }
+    .coffee-stream-highlight {
+      stroke-dasharray: 10 14;
+      animation: streamShimmer 0.65s linear infinite;
+    }
+    @keyframes liquidWave {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-48px); }
+    }
+    .liquid-wave-path {
+      animation: liquidWave 1.4s linear infinite;
+    }
+    @keyframes steamRise {
+      0% { transform: translateY(10px) scaleX(0.9); opacity: 0; }
+      45% { opacity: 0.75; }
+      100% { transform: translateY(-18px) scaleX(1.1); opacity: 0; }
+    }
+    .steam-1 { animation: steamRise 2.1s ease-in-out infinite; }
+    .steam-2 { animation: steamRise 2.4s ease-in-out 0.4s infinite; }
+    .steam-3 { animation: steamRise 2.2s ease-in-out 0.8s infinite; }
+
+    /* =========================================
+       CHOREOGRAPHED SITE REVEAL ANIMATIONS
+       (Default visible; animated cleanly on reveal)
+    ========================================= */
+    .site-header {
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.7s ease;
+    }
+    body.is-animating-in .site-header {
+      transform: translateY(-100%);
+      opacity: 0;
+    }
+    .hero-line-mask {
+      display: block;
+      overflow: hidden;
+      padding-bottom: 0.08em;
+    }
+    .hero-line-inner {
+      display: inline-block;
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.7s ease;
+    }
+    body.is-animating-in .hero-line-inner {
+      transform: translateY(110%);
+      opacity: 0;
+    }
+    .hero-delay-1 { transition-delay: 0.1s; }
+    .hero-delay-2 { transition-delay: 0.24s; }
+
+    .hero-fade-up {
+      transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    body.is-animating-in .hero-fade-up {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    .hero-fade-1 { transition-delay: 0.32s; }
+    .hero-fade-2 { transition-delay: 0.44s; }
+    .hero-fade-3 { transition-delay: 0.56s; }
+
+    #heroParallaxImg {
+      transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    body.is-animating-in #heroParallaxImg {
+      transform: scale(1.1);
+    }
+
+    /* =========================================
+       LUXURY GRADIENT & SHIMMER INTERACTIONS
+    ========================================= */
+    @keyframes goldGradientFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .nav-link-lux {
+      position: relative;
+      padding: 0.5rem 0.95rem;
+      border-radius: 9999px;
+      color: var(--sand-muted);
+      transition: color 0.35s ease, background 0.35s ease, box-shadow 0.35s ease;
+    }
+    .nav-link-lux::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background: linear-gradient(120deg, rgba(197, 165, 114, 0.16), rgba(22, 38, 29, 0.55), rgba(197, 165, 114, 0.22));
+      background-size: 200% 200%;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      z-index: -1;
+    }
+    .nav-link-lux::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: 4px;
+      width: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #E6C792, #C5A572, transparent);
+      transform: translateX(-50%);
+      transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .nav-link-lux:hover {
+      color: #F3E5CE;
+      text-shadow: 0 0 18px rgba(197, 165, 114, 0.45);
+      box-shadow: inset 0 0 0 1px rgba(197, 165, 114, 0.32);
+    }
+    .nav-link-lux:hover::before {
+      opacity: 1;
+      animation: goldGradientFlow 3.5s ease infinite;
+    }
+    .nav-link-lux:hover::after {
+      width: 68%;
+    }
+
+    .lux-tab {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                  color 0.3s ease,
+                  box-shadow 0.35s ease,
+                  border-color 0.35s ease;
+    }
+    .lux-tab::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -130%;
+      width: 75%;
+      height: 100%;
+      background: linear-gradient(110deg, transparent, rgba(243, 229, 206, 0.32), transparent);
+      transform: skewX(-22deg);
+      transition: left 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+    .lux-tab:hover::after {
+      left: 145%;
+    }
+    .lux-tab:hover {
+      transform: translateY(-2px);
+      border-color: rgba(230, 199, 146, 0.75);
+      box-shadow: 0 8px 24px -6px rgba(197, 165, 114, 0.32),
+                  inset 0 0 14px rgba(197, 165, 114, 0.14);
+    }
+    .lux-tab:active {
+      transform: translateY(0) scale(0.97);
+    }
+    .lux-tab.is-active {
+      background: linear-gradient(125deg, #D9BA86 0%, #C5A572 45%, #E6C792 75%, #B4905B 100%);
+      background-size: 220% 220%;
+      animation: goldGradientFlow 5s ease infinite;
+      color: #0F1C15;
+      font-weight: 500;
+      border-color: rgba(243, 229, 206, 0.65);
+      box-shadow: 0 10px 28px -8px rgba(197, 165, 114, 0.55);
+    }
+
+    .btn-gold {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(125deg, #D8B986 0%, #C5A572 40%, #E7C894 70%, #A98653 100%);
+      background-size: 220% 220%;
+      color: #0F1C15;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.35s ease,
+                  background-position 0.6s ease;
+    }
+    .btn-gold::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -130%;
+      width: 65%;
+      height: 100%;
+      background: linear-gradient(110deg, transparent, rgba(255, 248, 231, 0.45), transparent);
+      transform: skewX(-24deg);
+      transition: left 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+    .btn-gold:hover {
+      background-position: 100% 50%;
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px -8px rgba(197, 165, 114, 0.5);
+    }
+    .btn-gold:hover::after {
+      left: 145%;
+    }
+    .btn-gold:active {
+      transform: translateY(0) scale(0.97);
+    }
+
+    .btn-outline-gold {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(197, 165, 114, 0.5);
+      color: #E3D5C1;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                  background-color 0.35s ease,
+                  border-color 0.35s ease,
+                  box-shadow 0.35s ease;
+    }
+    .btn-outline-gold::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -130%;
+      width: 65%;
+      height: 100%;
+      background: linear-gradient(110deg, transparent, rgba(197, 165, 114, 0.28), transparent);
+      transform: skewX(-24deg);
+      transition: left 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+    .btn-outline-gold:hover {
+      transform: translateY(-2px);
+      background-color: rgba(197, 165, 114, 0.14);
+      border-color: #E6C792;
+      box-shadow: 0 10px 26px -8px rgba(197, 165, 114, 0.35);
+    }
+    .btn-outline-gold:hover::after {
+      left: 145%;
+    }
+    .btn-outline-gold:active {
+      transform: translateY(0) scale(0.97);
+    }
+
+    /* =========================================
+       SPOTLIGHT HOVER EFFECT FOR MENU CARDS
+    ========================================= */
+    .spotlight-card {
+      position: relative;
+      overflow: hidden;
+      background: rgba(37, 27, 22, 0.6);
+      border: 1px solid rgba(197, 165, 114, 0.18);
+      transition: border-color 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .spotlight-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(197, 165, 114, 0.13),
+        transparent 60%
+      );
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+    }
+    .spotlight-card:hover::before {
+      opacity: 1;
+    }
+    .spotlight-card:hover {
+      border-color: rgba(197, 165, 114, 0.45);
+      transform: translateY(-2px);
+    }
+
+    /* =========================================
+       SCROLL REVEAL & SOFT FADE
+    ========================================= */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @keyframes fadeUpSoft {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up-soft {
+      animation: fadeUpSoft 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .taste-bar-fill {
+      transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  </style>
+</head>
+<body class="preloader-lock is-animating-in selection:bg-antiqueGold selection:text-emeraldDeep">
+
+  <!-- Film Grain Texture -->
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <!-- =========================================
+       1. BESPOKE COFFEE-POUR PRELOADER & SPLIT CURTAIN
+  ========================================= -->
+  <div id="preloader" aria-label="Загрузка Maison Sable">
+    <!-- Top & Bottom Velvet Curtain Panels -->
+    <div class="curtain-panel curtain-top"></div>
+    <div class="curtain-panel curtain-bottom"></div>
+
+    <!-- Centerpiece Coffee Pouring SVG + Wordmark + Progress + Skip -->
+    <div class="preloader-stage flex flex-col items-center text-center px-6">
+      <div class="relative flex items-center justify-center mb-4" style="width: 140px; height: 140px;">
+        <svg viewBox="0 0 180 190" width="140" height="140" class="overflow-visible" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <!-- Clip path for porcelain cup interior -->
+            <clipPath id="cupInteriorClip">
+              <path d="M 48 90 L 128 90 L 122 136 C 120 152 105 162 88 162 C 71 162 56 152 54 136 Z" />
+            </clipPath>
+            <!-- Rich Amber-Espresso Gradient -->
+            <linearGradient id="espressoGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#E6C792" />
+              <stop offset="16%" stop-color="#8C582B" />
+              <stop offset="42%" stop-color="#3E2214" />
+              <stop offset="100%" stop-color="#190E09" />
+            </linearGradient>
+            <!-- Pouring Stream Gradient -->
+            <linearGradient id="streamGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#E6C792" stop-opacity="0.25" />
+              <stop offset="30%" stop-color="#C5A572" />
+              <stop offset="70%" stop-color="#7A4822" />
+              <stop offset="100%" stop-color="#351E13" />
+            </linearGradient>
+          </defs>
+
+          <!-- Delicate Rising Aromatic Steam -->
+          <g id="steamGroup" opacity="0" style="transition: opacity 0.6s ease;">
+            <path class="steam-1" d="M 74 80 C 68 68, 80 58, 74 46" stroke="#C5A572" stroke-width="1.4" stroke-linecap="round" opacity="0.7" />
+            <path class="steam-2" d="M 88 76 C 94 62, 82 50, 89 36" stroke="#E3D5C1" stroke-width="1.5" stroke-linecap="round" opacity="0.8" />
+            <path class="steam-3" d="M 102 80 C 96 68, 108 58, 102 46" stroke="#C5A572" stroke-width="1.4" stroke-linecap="round" opacity="0.65" />
+          </g>
+
+          <!-- Glossy Espresso Pouring Stream -->
+          <g id="coffeeStreamGroup" style="transition: opacity 0.35s ease;">
+            <line x1="88" y1="4" x2="88" y2="158" stroke="url(#streamGrad)" stroke-width="4.5" stroke-linecap="round" />
+            <line class="coffee-stream-highlight" x1="87.5" y1="10" x2="87.5" y2="156" stroke="#F3E5CE" stroke-width="1.2" stroke-linecap="round" opacity="0.75" />
+          </g>
+
+          <!-- Clipped Rising Espresso + Animated Wave -->
+          <g clip-path="url(#cupInteriorClip)">
+            <g id="coffeeFillGroup" transform="translate(0, 74)">
+              <path class="liquid-wave-path" d="M 28 92 Q 40 87 52 92 T 76 92 T 100 92 T 124 92 T 148 92 T 172 92 L 172 178 L 28 178 Z" fill="url(#espressoGrad)" />
+              <path class="liquid-wave-path" d="M 28 92 Q 40 87 52 92 T 76 92 T 100 92 T 124 92 T 148 92 T 172 92" stroke="#E6C792" stroke-width="2.2" opacity="0.9" fill="none" />
+            </g>
+          </g>
+
+          <!-- Gold-Rimmed Porcelain Cup Outline -->
+          <path d="M 46 90 L 130 90 L 124 137 C 122 154 106 164 88 164 C 70 164 54 154 52 137 Z" stroke="#C5A572" stroke-width="1.8" fill="none" />
+          <!-- Cup Top Rim -->
+          <ellipse cx="88" cy="90" rx="42" ry="6.5" stroke="#E3D5C1" stroke-width="1.4" fill="#0F1C15" fill-opacity="0.35" />
+          <!-- Cup Handle -->
+          <path d="M 128 101 C 148 101, 149 134, 124 138" stroke="#C5A572" stroke-width="1.8" stroke-linecap="round" fill="none" />
+          <path d="M 129 107 C 141 107, 141 128, 125 131" stroke="#C5A572" stroke-width="0.9" stroke-linecap="round" opacity="0.6" fill="none" />
+
+          <!-- Elegant Saucer -->
+          <path d="M 32 168 Q 88 179 144 168" stroke="#C5A572" stroke-width="1.8" stroke-linecap="round" fill="none" />
+          <path d="M 52 174 Q 88 180 124 174" stroke="#C5A572" stroke-width="1" stroke-linecap="round" opacity="0.55" fill="none" />
+        </svg>
+      </div>
+
+      <p class="text-[10px] uppercase tracking-[0.42em] text-antiqueGold/90 mb-2">
+        Old Money Botanical Café
+      </p>
+      <h1 class="font-serif text-3xl sm:text-5xl tracking-[0.22em] text-parchment font-light">
+        MAISON SABLE
+      </h1>
+
+      <!-- Ultra-Thin Progress Bar & Tabular Counter -->
+      <div class="w-48 sm:w-56 mt-6">
+        <div class="w-full h-[1px] bg-antiqueGold/25 overflow-hidden">
+          <div id="preloaderBar" class="h-full bg-gradient-to-r from-antiqueGold via-parchment to-antiqueGold w-0"></div>
+        </div>
+        <div class="flex items-center justify-between mt-2.5 text-[10px] uppercase tracking-[0.28em] text-sandMuted/80">
+          <span>Завариваем</span>
+          <span id="preloaderPercent" class="tabular-nums text-antiqueGold">00%</span>
+        </div>
+      </div>
+
+      <!-- Subtle Skip Button -->
+      <button
+        id="skipPreloaderBtn"
+        type="button"
+        class="mt-8 px-5 py-2 rounded-full border border-antiqueGold/30 text-[10px] uppercase tracking-[0.26em] text-sandMuted/75 hover:text-parchment hover:border-antiqueGold transition-colors"
+      >
+        Пропустить
+      </button>
+    </div>
+  </div>
+
+  <!-- =========================================
+       STICKY GLASS NAVBAR
+  ========================================= -->
+  <header class="site-header fixed top-0 left-0 right-0 z-50 bg-emeraldDeep/80 backdrop-blur-md border-b border-antiqueGold/20">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
+      <!-- Brand -->
+      <a href="#hero" class="flex flex-col group">
+        <span class="font-serif text-2xl sm:text-[26px] tracking-[0.18em] text-parchment group-hover:text-antiqueGold transition-colors font-normal leading-none">
+          MAISON SABLE
+        </span>
+        <span class="text-[9px] uppercase tracking-[0.34em] text-antiqueGold/80 mt-1">
+          Патриаршие • Est. 2024
+        </span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-3 text-[12px] uppercase tracking-[0.2em]">
+        <a href="#sommelier" class="nav-link-lux">Сомелье</a>
+        <a href="#menu" class="nav-link-lux">Меню</a>
+        <a href="#gallery" class="nav-link-lux">Эстетика</a>
+        <a href="#reserve" class="nav-link-lux">Клубная бронь</a>
+      </nav>
+
+      <!-- Account, Cart & Mobile Menu -->
+      <div class="flex items-center gap-2.5 sm:gap-3.5">
+        <button
+          id="openAccountBtn"
+          type="button"
+          class="btn-outline-gold flex items-center gap-2 px-3.5 sm:px-4 py-2.5 rounded-full glass-dark text-parchment text-xs uppercase tracking-[0.16em]"
+          aria-label="Личный кабинет"
+        >
+          <svg class="w-4 h-4 text-antiqueGold" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" />
+          </svg>
+          <span id="accountBtnLabel" class="hidden sm:inline">Кабинет</span>
+        </button>
+
+        <button
+          id="openCartBtn"
+          type="button"
+          class="btn-outline-gold flex items-center gap-2.5 px-4 py-2.5 rounded-full glass-dark text-parchment text-xs uppercase tracking-[0.16em]"
+          aria-label="Открыть предзаказ"
+        >
+          <svg class="w-4 h-4 text-antiqueGold" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007Z" />
+          </svg>
+          <span class="hidden sm:inline">Предзаказ</span>
+          <span id="cartBadge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-antiqueGold text-emeraldDeep text-[11px] font-semibold transition-transform duration-300">
+            0
+          </span>
+        </button>
+
+        <button
+          id="mobileMenuBtn"
+          type="button"
+          class="md:hidden p-2.5 rounded-full glass-dark text-parchment"
+          aria-label="Открыть меню"
+        >
+          <svg id="menuIconOpen" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 9h16.5m-16.5 6.75h16.5" />
+          </svg>
+          <svg id="menuIconClose" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobileMenu" class="hidden md:hidden bg-emeraldVelvet/95 backdrop-blur-lg border-b border-antiqueGold/20 px-6 py-6">
+      <div class="flex flex-col gap-5 text-xs uppercase tracking-[0.22em] text-parchment">
+        <a href="#sommelier" class="mobile-link py-1 border-b border-antiqueGold/15">Сомелье настроения</a>
+        <a href="#menu" class="mobile-link py-1 border-b border-antiqueGold/15">Меню</a>
+        <a href="#gallery" class="mobile-link py-1 border-b border-antiqueGold/15">Эстетика момента</a>
+        <a href="#reserve" class="mobile-link py-1 border-b border-antiqueGold/15 text-antiqueGold">Забронировать стол</a>
+        <button type="button" id="mobileAccountBtn" class="text-left py-1 text-parchment hover:text-antiqueGold transition-colors uppercase tracking-[0.22em]">
+          Личный кабинет
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================
+       2. EDITORIAL HERO SECTION
+  ========================================= -->
+  <section id="hero" class="hero-section relative overflow-hidden bg-gradient-to-b from-emeraldDeep via-emeraldVelvet/70 to-emeraldDeep">
+    <!-- Warm Ambient Radial Glows -->
+    <div class="absolute top-16 -left-32 w-[480px] h-[480px] rounded-full bg-antiqueGold/10 blur-[130px] pointer-events-none"></div>
+    <div class="absolute bottom-0 right-0 w-[520px] h-[520px] rounded-full bg-espressoCard/70 blur-[140px] pointer-events-none"></div>
+
+    <div class="fluid-container px-5 sm:px-8 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-10 items-center">
+
+        <!-- Left Editorial Typography -->
+        <div class="lg:col-span-6 space-y-6 sm:space-y-8">
+          <div class="inline-flex items-center gap-3 hero-fade-up hero-fade-1">
+            <span class="w-10 h-[1px] bg-antiqueGold"></span>
+            <span class="text-[11px] uppercase tracking-[0.34em] text-antiqueGold">
+              Dark Botanical Café &amp; Patisserie
+            </span>
+          </div>
+
+          <h1 class="hero-title font-serif text-parchment font-light tracking-tight">
+            <span class="hero-line-mask"><span class="hero-line-inner hero-delay-1">Бархатный вкус</span></span>
+            <span class="hero-line-mask"><span class="hero-line-inner hero-delay-2"><span class="italic text-antiqueGold">тихой</span> роскоши</span></span>
+          </h1>
+
+          <p class="hero-fade-up hero-fade-2 text-sandMuted/85 text-base sm:text-lg leading-relaxed max-w-md font-light">
+            Камерная кофейня в оттенках глубокого изумруда и обжаренного эспрессо. Спешелти-зерно, церемониальный удзи-матча и слоёная выпечка при мягком свете латунных ламп.
+          </p>
+
+          <!-- Luxury Shimmer CTA Buttons -->
+          <div class="hero-fade-up hero-fade-2 flex flex-wrap items-center gap-4 pt-2">
+            <a
+              href="#sommelier"
+              class="btn-gold inline-flex items-center justify-center px-8 py-4 rounded-full text-xs uppercase tracking-[0.22em] font-medium"
+            >
+              Подобрать напиток
+            </a>
+            <a
+              href="#reserve"
+              class="btn-outline-gold inline-flex items-center justify-center px-8 py-4 rounded-full text-xs uppercase tracking-[0.22em]"
+            >
+              Бронь столика
+            </a>
+          </div>
+
+          <!-- Editorial Info Strip -->
+          <div class="hero-fade-up hero-fade-3 pt-7 border-t border-antiqueGold/20 flex flex-wrap gap-8 text-xs tracking-wide">
+            <div>
+              <p class="uppercase tracking-[0.22em] text-[10px] text-antiqueGold mb-1">Часы работы</p>
+              <p class="text-parchment font-light">Ежедневно • 08:00 — 23:00</p>
+            </div>
+            <div>
+              <p class="uppercase tracking-[0.22em] text-[10px] text-antiqueGold mb-1">Адрес</p>
+              <p class="text-parchment font-light">Малая Бронная, 18</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Clean Monumental Arched Photo -->
+        <div class="lg:col-span-6 relative flex justify-center lg:justify-end items-center">
+          <div class="hero-arch-wrap">
+            <div class="arch-frame img-fallback-dark shadow-2xl shadow-black/50">
+              <img
+                id="heroParallaxImg"
+                src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=1000&q=85"
+                alt="Эстетика тёмного эспрессо в Maison Sable"
+                class="w-full h-full object-cover object-center brightness-90 contrast-105"
+                onerror="this.onerror=null; this.src='https://placehold.co/800x1060/1B1410/C5A572?text=MAISON+SABLE';"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-emeraldDeep/70 via-transparent to-transparent pointer-events-none"></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================
+       ARCHITECTURAL HAIRLINE GOLD DIVIDER
+  ========================================= -->
+  <div class="bg-gradient-to-b from-emeraldDeep to-espressoDeep py-6 px-6" aria-hidden="true">
+    <div class="max-w-5xl mx-auto flex items-center justify-center gap-5">
+      <span class="h-[1px] flex-1 bg-gradient-to-r from-transparent via-antiqueGold/40 to-antiqueGold/65"></span>
+      <span class="w-2.5 h-2.5 rotate-45 border border-antiqueGold/80 bg-emeraldDeep shadow-[0_0_12px_rgba(197,165,114,0.45)]"></span>
+      <span class="h-[1px] flex-1 bg-gradient-to-l from-transparent via-antiqueGold/40 to-antiqueGold/65"></span>
+    </div>
+  </div>
+
+  <!-- =========================================
+       3. ИНТЕРАКТИВНЫЙ «СОМЕЛЬЕ НАСТРОЕНИЯ»
+  ========================================= -->
+  <section id="sommelier" class="py-24 lg:py-32 bg-gradient-to-b from-espressoDeep via-emeraldDeep to-emeraldVelvet relative overflow-hidden">
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[620px] h-[620px] rounded-full bg-antiqueGold/5 blur-[130px] pointer-events-none"></div>
+
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 relative z-10">
+      <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+        <p class="text-[11px] uppercase tracking-[0.35em] text-antiqueGold mb-3">Le Sommelier d'Humeur</p>
+        <h2 class="font-serif text-4xl sm:text-5xl text-parchment font-light">
+          Сомелье <span class="italic text-antiqueGold">настроения</span>
+        </h2>
+        <p class="text-sandMuted/80 text-sm sm:text-base mt-4 font-light">
+          Выберите ваш сегодняшний вайб — мы подберём идеальную пару из напитка и десерта с точным профилем вкуса.
+        </p>
+      </div>
+
+      <!-- Mood Selector Pills -->
+      <div class="flex flex-wrap justify-center gap-3 mb-12 reveal">
+        <button type="button" class="mood-btn lux-tab is-active px-6 py-3 rounded-full text-xs uppercase tracking-[0.18em] border border-transparent" data-mood="silk">
+          Утренний шёлк
+        </button>
+        <button type="button" class="mood-btn lux-tab px-6 py-3 rounded-full text-xs uppercase tracking-[0.18em] glass-dark text-parchment" data-mood="paris">
+          Дождливый Париж
+        </button>
+        <button type="button" class="mood-btn lux-tab px-6 py-3 rounded-full text-xs uppercase tracking-[0.18em] glass-dark text-parchment" data-mood="focus">
+          Тихий фокус
+        </button>
+        <button type="button" class="mood-btn lux-tab px-6 py-3 rounded-full text-xs uppercase tracking-[0.18em] glass-dark text-parchment" data-mood="evening">
+          Сладкий вечер
+        </button>
+      </div>
+
+      <!-- Dynamic Pairing Recommendation Card -->
+      <div id="sommelierCard" class="glass-espresso rounded-3xl p-6 sm:p-10 lg:p-12 shadow-2xl reveal">
+        <!-- Populated via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================
+       4. INTERACTIVE MENU WITH SPOTLIGHT HOVER
+  ========================================= -->
+  <section id="menu" class="py-24 lg:py-32 bg-gradient-to-b from-emeraldVelvet via-espressoDeep to-espressoDeep">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+
+      <!-- Heading -->
+      <div class="text-center max-w-xl mx-auto mb-14 reveal">
+        <p class="text-[11px] uppercase tracking-[0.35em] text-antiqueGold mb-3">La Carte</p>
+        <h2 class="font-serif text-4xl sm:text-5xl text-parchment font-light">
+          Коллекция <span class="italic text-antiqueGold">вкусов</span>
+        </h2>
+        <p class="text-sandMuted/75 text-sm sm:text-base mt-4 font-light">
+          Наведите на карточку, чтобы раскрыть мягкое свечение, и добавьте любимые позиции в предзаказ.
+        </p>
+      </div>
+
+      <!-- Menu Category Tabs -->
+      <div class="flex flex-wrap justify-center gap-2.5 sm:gap-3 mb-14 reveal" role="tablist">
+        <button
+          type="button"
+          class="menu-tab lux-tab is-active px-6 py-3 rounded-full text-xs uppercase tracking-[0.18em] border border-transparent"
+          data-category="coffee"
+        >
+          Авторский кофе
+        </button>
+        <button
+          type="button"
+          class="menu-tab lux-tab px-6 py-3 rounded-full text-xs uppercase tracking-[0.18em] glass-dark text-parchment"
+          data-category="matcha"
+        >
+          Матча и чай
+        </button>
+        <button
+          type="button"
+          class="menu-tab lux-tab px-6 py-3 rounded-full text-xs uppercase tracking-[0.18em] glass-dark text-parchment"
+          data-category="pastry"
+        >
+          Выпечка и десерты
+        </button>
+      </div>
+
+      <!-- Spotlight Menu Cards Grid -->
+      <div id="menuGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Populated via JavaScript -->
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================
+       5. ATMOSPHERIC GALLERY («ЭСТЕТИКА МОМЕНТА»)
+  ========================================= -->
+  <section id="gallery" class="py-24 lg:py-32 bg-gradient-to-b from-espressoDeep via-emeraldDeep to-emeraldDeep border-y border-antiqueGold/15">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16 reveal">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.35em] text-antiqueGold mb-3">L'Atmosphère</p>
+          <h2 class="font-serif text-4xl sm:text-5xl text-parchment font-light">
+            Эстетика <span class="italic text-antiqueGold">момента</span>
+          </h2>
+        </div>
+        <p class="text-sandMuted/75 text-sm max-w-sm font-light">
+          Тёмный орех, бархат изумрудных диванов, винтажная латунь и аромат свежемолотой арабики.
+        </p>
+      </div>
+
+      <!-- Arched & Oval Editorial Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+
+        <!-- Arched Card 1 -->
+        <figure class="md:col-span-4 group reveal flex flex-col items-center">
+          <div class="arch-frame img-fallback-dark shadow-2xl">
+            <img
+              src="https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=800&q=85"
+              alt="Церемониальный удзи-матча"
+              class="w-full h-full object-cover object-center brightness-85 contrast-110 transition-transform duration-700 ease-out group-hover:scale-105"
+              onerror="this.onerror=null; this.src='https://placehold.co/600x800/16261D/C5A572?text=Uji+Matcha';"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-emeraldDeep/65 via-transparent to-transparent pointer-events-none"></div>
+          </div>
+          <figcaption class="w-full max-w-[440px] mt-4 flex items-center justify-between border-b border-antiqueGold/20 pb-3">
+            <span class="font-serif italic text-lg text-parchment">Церемониальный удзи-матча</span>
+            <span class="text-[10px] uppercase tracking-[0.25em] text-antiqueGold">01</span>
+          </figcaption>
+        </figure>
+
+        <!-- Oval Centerpiece Card 2 -->
+        <figure class="md:col-span-4 group reveal flex flex-col items-center">
+          <div class="oval-frame img-fallback-dark shadow-2xl max-w-[440px]">
+            <img
+              src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=800&q=85"
+              alt="Тёплый круассан на фермерском масле"
+              class="w-full h-full object-cover object-center brightness-85 contrast-110 transition-transform duration-700 ease-out group-hover:scale-105"
+              onerror="this.onerror=null; this.src='https://placehold.co/600x750/251B16/E3D5C1?text=Patisserie';"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-espressoDeep/60 via-transparent to-transparent pointer-events-none"></div>
+          </div>
+          <figcaption class="w-full max-w-[440px] mt-4 flex items-center justify-between border-b border-antiqueGold/20 pb-3">
+            <span class="font-serif italic text-lg text-parchment">Слоёная патиссерия к 08:00</span>
+            <span class="text-[10px] uppercase tracking-[0.25em] text-antiqueGold">02</span>
+          </figcaption>
+        </figure>
+
+        <!-- Arched Card 3 -->
+        <figure class="md:col-span-4 group reveal flex flex-col items-center">
+          <div class="arch-frame img-fallback-dark shadow-2xl">
+            <img
+              src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=800&q=85"
+              alt="Камерный интерьер Maison Sable"
+              class="w-full h-full object-cover object-center brightness-85 contrast-110 transition-transform duration-700 ease-out group-hover:scale-105"
+              onerror="this.onerror=null; this.src='https://placehold.co/600x800/1B1410/C5A572?text=Interior';"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-emeraldDeep/65 via-transparent to-transparent pointer-events-none"></div>
+          </div>
+          <figcaption class="w-full max-w-[440px] mt-4 flex items-center justify-between border-b border-antiqueGold/20 pb-3">
+            <span class="font-serif italic text-lg text-parchment">Приглушённый свет и тишина</span>
+            <span class="text-[10px] uppercase tracking-[0.25em] text-antiqueGold">03</span>
+          </figcaption>
+        </figure>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================
+       6. PRIVATE CLUB RESERVATION FORM
+       (Supabase Ready)
+  ========================================= -->
+  <section id="reserve" class="py-24 lg:py-32 bg-gradient-to-b from-emeraldDeep to-espressoDeep relative overflow-hidden">
+    <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[580px] h-[320px] rounded-full bg-antiqueGold/8 blur-[120px] pointer-events-none"></div>
+
+    <div class="max-w-4xl mx-auto px-5 sm:px-8 relative z-10">
+      <div class="text-center max-w-xl mx-auto mb-14 reveal">
+        <p class="text-[11px] uppercase tracking-[0.35em] text-antiqueGold mb-3">Cercle Privé • Réservation</p>
+        <h2 class="font-serif text-4xl sm:text-5xl text-parchment font-light">
+          Забронировать <span class="italic text-antiqueGold">столик</span>
+        </h2>
+        <p class="text-sandMuted/75 text-sm sm:text-base mt-4 font-light">
+          Камерная посадка в духе закрытого клуба. Выбранные в меню или у сомелье позиции автоматически прикрепятся к вашей заявке.
+        </p>
+      </div>
+
+      <!-- Dark Glass Form Card -->
+      <div class="glass-espresso rounded-3xl p-6 sm:p-10 lg:p-12 shadow-2xl reveal">
+        <form id="reservationForm" class="space-y-6">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div>
+              <label for="guestName" class="block text-[10px] uppercase tracking-[0.24em] text-antiqueGold mb-2">
+                Ваше имя *
+              </label>
+              <input
+                type="text"
+                id="guestName"
+                required
+                placeholder="Алина"
+                class="w-full px-4 py-3.5 rounded-xl bg-emeraldDeep/70 border border-antiqueGold/25 text-parchment placeholder:text-sandMuted/40 focus:outline-none focus:border-antiqueGold transition-colors text-sm"
+              />
+            </div>
+
+            <div>
+              <label for="guestContact" class="block text-[10px] uppercase tracking-[0.24em] text-antiqueGold mb-2">
+                Телефон *
+              </label>
+              <input
+                type="tel"
+                id="guestContact"
+                required
+                placeholder="+7 (999) 000-00-00"
+                class="w-full px-4 py-3.5 rounded-xl bg-emeraldDeep/70 border border-antiqueGold/25 text-parchment placeholder:text-sandMuted/40 focus:outline-none focus:border-antiqueGold transition-colors text-sm"
+              />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+            <div>
+              <label for="reserveDate" class="block text-[10px] uppercase tracking-[0.24em] text-antiqueGold mb-2">
+                Дата *
+              </label>
+              <input
+                type="date"
+                id="reserveDate"
+                required
+                class="w-full px-4 py-3.5 rounded-xl bg-emeraldDeep/70 border border-antiqueGold/25 text-parchment focus:outline-none focus:border-antiqueGold transition-colors text-sm"
+              />
+            </div>
+
+            <div>
+              <label for="reserveTime" class="block text-[10px] uppercase tracking-[0.24em] text-antiqueGold mb-2">
+                Время *
+              </label>
+              <select
+                id="reserveTime"
+                required
+                class="w-full px-4 py-3.5 rounded-xl bg-emeraldDeep/90 border border-antiqueGold/25 text-parchment focus:outline-none focus:border-antiqueGold transition-colors text-sm"
+              >
+                <option value="09:00">09:00</option>
+                <option value="11:00" selected>11:00</option>
+                <option value="13:30">13:30</option>
+                <option value="16:00">16:00</option>
+                <option value="18:30">18:30</option>
+                <option value="20:30">20:30</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="guestCount" class="block text-[10px] uppercase tracking-[0.24em] text-antiqueGold mb-2">
+                Гости *
+              </label>
+              <select
+                id="guestCount"
+                required
+                class="w-full px-4 py-3.5 rounded-xl bg-emeraldDeep/90 border border-antiqueGold/25 text-parchment focus:outline-none focus:border-antiqueGold transition-colors text-sm"
+              >
+                <option value="1 гость">1 гость</option>
+                <option value="2 гостя" selected>2 гостя</option>
+                <option value="3 гостя">3 гостя</option>
+                <option value="4 гостя">4 гостя</option>
+                <option value="5+ гостей">5+ гостей</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="guestNotes" class="block text-[10px] uppercase tracking-[0.24em] text-antiqueGold mb-2">
+              Пожелания и предзаказ
+            </label>
+            <textarea
+              id="guestNotes"
+              rows="3"
+              placeholder="Угловой диван в изумрудном зале, овсяное молоко..."
+              class="w-full px-4 py-3.5 rounded-xl bg-emeraldDeep/70 border border-antiqueGold/25 text-parchment placeholder:text-sandMuted/40 focus:outline-none focus:border-antiqueGold transition-colors text-sm resize-none"
+            ></textarea>
+          </div>
+
+          <!-- Promocode Field inside Reservation Form -->
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+            <div class="sm:col-span-8">
+              <label for="reservePromoInput" class="block text-[10px] uppercase tracking-[0.24em] text-antiqueGold mb-2">
+                Промокод (при наличии)
+              </label>
+              <input
+                type="text"
+                id="reservePromoInput"
+                placeholder="Например, SABLE15"
+                class="w-full px-4 py-3 rounded-xl bg-emeraldDeep/70 border border-antiqueGold/25 text-parchment placeholder:text-sandMuted/40 focus:outline-none focus:border-antiqueGold transition-colors text-sm uppercase"
+              />
+            </div>
+            <div class="sm:col-span-4">
+              <button
+                id="applyReservePromoBtn"
+                type="button"
+                class="btn-outline-gold w-full py-3 rounded-xl text-xs uppercase tracking-[0.18em]"
+              >
+                Применить
+              </button>
+            </div>
+          </div>
+          <p id="reservePromoStatus" class="text-xs font-light hidden"></p>
+
+          <div class="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-xs text-sandMuted/60 font-light">
+              Мы подтвердим вашу бронь в течение 10 минут.
+            </p>
+            <button
+              id="submitReserveBtn"
+              type="submit"
+              class="btn-gold w-full sm:w-auto px-10 py-4 rounded-full text-xs uppercase tracking-[0.24em] font-medium"
+            >
+              Подтвердить визит
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================
+       DARK LUXURY FOOTER
+  ========================================= -->
+  <footer class="bg-emeraldDeep text-sandMuted border-t border-antiqueGold/20 py-16">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-12 border-b border-antiqueGold/15">
+        <div>
+          <h3 id="footerLogoTrigger" class="font-serif text-3xl tracking-[0.18em] text-parchment font-light select-none cursor-default">MAISON SABLE</h3>
+          <p class="text-[10px] uppercase tracking-[0.32em] text-antiqueGold mt-2">Old Money Botanical Café</p>
+        </div>
+
+        <div class="space-y-2 text-sm font-light">
+          <p class="text-[10px] uppercase tracking-[0.28em] text-antiqueGold mb-2">Локация</p>
+          <p class="text-parchment">Москва, ул. Малая Бронная, 18</p>
+          <p>Ежедневно: 08:00 — 23:00</p>
+          <p class="text-sandMuted/70">+7 (495) 000-18-24</p>
+        </div>
+
+        <div class="space-y-2 text-sm font-light md:text-right">
+          <p class="text-[10px] uppercase tracking-[0.28em] text-antiqueGold mb-2">Сообщество</p>
+          <div class="flex md:justify-end gap-6 text-xs uppercase tracking-[0.22em] text-parchment">
+            <a href="#hero" class="hover:text-antiqueGold transition-colors">Instagram</a>
+            <a href="#hero" class="hover:text-antiqueGold transition-colors">Telegram</a>
+            <a href="#hero" class="hover:text-antiqueGold transition-colors">Pinterest</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-sandMuted/50 font-light">
+        <p>© 2026 MAISON SABLE. Все права защищены.</p>
+        <p class="font-serif italic text-antiqueGold/80 text-sm">L'art du silence &amp; du café</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================
+       DARK VELVET SLIDE-OUT CART DRAWER
+  ========================================= -->
+  <div id="cartBackdrop" class="fixed inset-0 z-[70] bg-black/65 backdrop-blur-xs opacity-0 pointer-events-none transition-opacity duration-300"></div>
+
+  <aside
+    id="cartDrawer"
+    class="fixed top-0 right-0 z-[80] h-full w-full max-w-md bg-emeraldDeep border-l border-antiqueGold/25 shadow-2xl transform translate-x-full transition-transform duration-500 ease-out flex flex-col"
+    aria-label="Корзина предзаказа"
+  >
+    <div class="px-6 py-6 border-b border-antiqueGold/20 flex items-center justify-between bg-emeraldVelvet/60">
+      <div>
+        <p class="text-[10px] uppercase tracking-[0.3em] text-antiqueGold">Ваш выбор</p>
+        <h3 class="font-serif text-2xl text-parchment font-light">Предзаказ</h3>
+      </div>
+      <button
+        id="closeCartBtn"
+        type="button"
+        class="p-2 rounded-full border border-antiqueGold/30 text-parchment hover:border-antiqueGold transition-colors"
+        aria-label="Закрыть корзину"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <div id="cartItemsContainer" class="flex-1 overflow-y-auto px-6 py-6 space-y-5">
+      <!-- Populated dynamically -->
+    </div>
+
+    <div class="px-6 py-6 border-t border-antiqueGold/20 bg-espressoDeep/90 space-y-4">
+      <!-- Promocode input inside Cart Drawer -->
+      <div class="space-y-2">
+        <div class="flex gap-2">
+          <input
+            type="text"
+            id="cartPromoInput"
+            placeholder="Промокод"
+            class="flex-1 px-3.5 py-2.5 rounded-xl bg-emeraldDeep/70 border border-antiqueGold/25 text-parchment placeholder:text-sandMuted/40 focus:outline-none focus:border-antiqueGold text-xs uppercase"
+          />
+          <button
+            id="applyCartPromoBtn"
+            type="button"
+            class="btn-outline-gold px-4 py-2.5 rounded-xl text-[11px] uppercase tracking-[0.16em]"
+          >
+            Применить
+          </button>
+        </div>
+        <p id="cartPromoStatus" class="text-[11px] font-light hidden"></p>
+      </div>
+
+      <div class="flex items-center justify-between">
+        <span class="text-xs uppercase tracking-[0.22em] text-sandMuted">Итого</span>
+        <div class="text-right">
+          <span id="cartOldPrice" class="hidden text-xs text-sandMuted/60 line-through mr-2"></span>
+          <span id="cartTotalPrice" class="font-serif text-2xl text-antiqueGold font-medium">0 ₽</span>
+        </div>
+      </div>
+      <button
+        id="proceedToReserveBtn"
+        type="button"
+        class="btn-gold w-full py-4 rounded-full text-xs uppercase tracking-[0.22em] font-medium disabled:opacity-35 disabled:pointer-events-none"
+      >
+        Перенести в бронь столика
+      </button>
+    </div>
+  </aside>
+
+  <!-- =========================================
+       GUEST ACCOUNT MODAL (PHONE + PASSWORD + VK ID)
+  ========================================= -->
+  <div id="accountModal" class="fixed inset-0 z-[95] hidden items-center justify-center p-4 sm:p-6 bg-black/75 backdrop-blur-sm">
+    <div class="bg-espressoCard border border-antiqueGold/35 rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+      <button id="closeAccountModalBtn" type="button" class="absolute top-5 right-5 p-2 rounded-full border border-antiqueGold/25 text-sandMuted hover:text-parchment hover:border-antiqueGold transition-colors" aria-label="Закрыть">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <!-- Guest Logged Out View -->
+      <div id="accountAuthView">
+        <p class="text-[10px] uppercase tracking-[0.34em] text-antiqueGold mb-1">Cercle Privé</p>
+        <h3 class="font-serif text-3xl text-parchment font-light mb-5">Личный кабинет</h3>
+
+        <!-- Auth Mode Switch -->
+        <div class="grid grid-cols-2 gap-2 p-1 rounded-full bg-emeraldDeep/70 border border-antiqueGold/20 mb-6">
+          <button type="button" id="authTabLogin" class="py-2 rounded-full text-xs uppercase tracking-[0.16em] bg-antiqueGold text-emeraldDeep font-medium transition-all">
+            Вход
+          </button>
+          <button type="button" id="authTabRegister" class="py-2 rounded-full text-xs uppercase tracking-[0.16em] text-sandMuted hover:text-parchment transition-all">
+            Регистрация
+          </button>
+        </div>
+
+        <form id="guestAuthForm" class="space-y-4">
+          <div id="authNameWrap" class="hidden">
+            <label for="authFullName" class="block text-[10px] uppercase tracking-[0.22em] text-antiqueGold mb-1.5">Ваше имя</label>
+            <input type="text" id="authFullName" placeholder="Алина" class="w-full px-4 py-3 rounded-xl bg-emeraldDeep/70 border border-antiqueGold/25 text-parchment placeholder:text-sandMuted/40 focus:outline-none focus:border-antiqueGold text-sm" />
+          </div>
+          <div>
+            <label for="authPhone" class="block text-[10px] uppercase tracking-[0.22em] text-antiqueGold mb-1.5">Номер телефона *</label>
+            <input type="tel" id="authPhone" required placeholder="+7 (999) 123-45-67" class="w-full px-4 py-3 rounded-xl bg-emeraldDeep/70 border border-antiqueGold/25 text-parchment placeholder:text-sandMuted/40 focus:outline-none focus:border-antiqueGold text-sm" />
+          </div>
+          <div>
+            <label for="authPassword" class="block text-[10px] uppercase tracking-[0.22em] text-antiqueGold mb-1.5">Пароль *</label>
+            <input type="password" id="authPassword" required minlength="6" placeholder="Минимум 6 символов" class="w-full px-4 py-3 rounded-xl bg-emeraldDeep/70 border border-antiqueGold/25 text-parchment placeholder:text-sandMuted/40 focus:outline-none focus:border-antiqueGold text-sm" />
+          </div>
+          <p id="authFormError" class="text-xs text-red-300/90 hidden"></p>
+          <button type="submit" id="authSubmitBtn" class="btn-gold w-full py-3.5 rounded-full text-xs uppercase tracking-[0.22em] font-medium">
+            Войти
+          </button>
+        </form>
+
+        <div class="my-5 flex items-center gap-3">
+          <span class="h-[1px] flex-1 bg-antiqueGold/20"></span>
+          <span class="text-[10px] uppercase tracking-[0.22em] text-sandMuted/60">или</span>
+          <span class="h-[1px] flex-1 bg-antiqueGold/20"></span>
+        </div>
+
+        <!-- VK ID OAuth PKCE Button -->
+        <button
+          id="vkIdLoginBtn"
+          type="button"
+          class="w-full py-3.5 px-4 rounded-full bg-[#0077FF]/90 hover:bg-[#0077FF] text-parchment text-xs uppercase tracking-[0.18em] font-medium flex items-center justify-center gap-2.5 transition-all"
+        >
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M15.07 2H8.93C3.33 2 2 3.33 2 8.93v6.14C2 20.67 3.33 22 8.93 22h6.14c5.6 0 6.93-1.33 6.93-6.93V8.93C22 3.33 20.67 2 15.07 2zm3.08 14.27h-1.46c-.55 0-.72-.44-1.71-1.44-.86-.83-1.24-.94-1.46-.94-.3 0-.38.08-.38.49v1.31c0 .36-.11.58-1.05.58-1.55 0-3.27-.94-4.48-2.69-1.82-2.55-2.32-4.47-2.32-4.86 0-.22.08-.42.49-.42h1.46c.37 0 .51.17.65.56.72 2.08 1.93 3.9 2.43 3.9.19 0 .27-.09.27-.56v-2.18c-.06-.99-.58-1.07-.58-1.42 0-.17.14-.34.37-.34h2.29c.31 0 .42.17.42.53v2.94c0 .31.14.42.23.42.19 0 .34-.11.68-.45 1.05-1.18 1.8-3 1.8-3 .1-.22.27-.42.64-.42h1.46c.44 0 .53.22.44.53-.18.84-1.95 3.33-1.95 3.33-.15.24-.21.35 0 .62.15.21.65.64.99 1.03.62.7 1.09 1.29 1.22 1.7.12.4-.09.61-.5.61z"/></svg>
+          Войти через VK ID
+        </button>
+      </div>
+
+      <!-- Guest Logged In View -->
+      <div id="accountProfileView" class="hidden space-y-6">
+        <div>
+          <p class="text-[10px] uppercase tracking-[0.34em] text-antiqueGold mb-1">Участник клуба</p>
+          <h3 id="profileNameDisplay" class="font-serif text-3xl text-parchment font-light">Гость</h3>
+          <p id="profilePhoneDisplay" class="text-xs text-sandMuted/80 mt-1"></p>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-emeraldDeep/65 border border-antiqueGold/20 space-y-2 text-xs text-sandMuted/85 font-light">
+          <p class="text-antiqueGold uppercase tracking-[0.2em] text-[10px]">Привилегии</p>
+          <p>Вы можете применять клубные промокоды в корзине и при бронировании столика.</p>
+        </div>
+
+        <div class="flex flex-col gap-3">
+          <button type="button" id="openAdminFromProfileBtn" class="hidden btn-gold w-full py-3 rounded-full text-xs uppercase tracking-[0.2em] font-medium">
+            Открыть панель управления
+          </button>
+          <button type="button" id="guestLogoutBtn" class="btn-outline-gold w-full py-3 rounded-full text-xs uppercase tracking-[0.2em]">
+            Выйти из аккаунта
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================
+       HIDDEN STAFF LOGIN MODAL (NO HARDCODED PASSWORDS)
+  ========================================= -->
+  <div id="staffLoginModal" class="fixed inset-0 z-[98] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+    <div class="bg-emeraldDeep border border-antiqueGold/40 rounded-3xl max-w-sm w-full p-7 shadow-2xl relative">
+      <button id="closeStaffLoginBtn" type="button" class="absolute top-5 right-5 p-2 rounded-full border border-antiqueGold/25 text-sandMuted hover:text-parchment" aria-label="Закрыть">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+        </svg>
+      </button>
+      <p class="text-[10px] uppercase tracking-[0.34em] text-antiqueGold mb-1">Staff Access</p>
+      <h3 class="font-serif text-3xl text-parchment font-light mb-5">Вход для персонала</h3>
+
+      <form id="staffLoginForm" class="space-y-4">
+        <div>
+          <label for="staffPhone" class="block text-[10px] uppercase tracking-[0.22em] text-antiqueGold mb-1.5">Телефон администратора</label>
+          <input type="tel" id="staffPhone" required placeholder="+7 (999) 000-00-00" class="w-full px-4 py-3 rounded-xl bg-espressoCard/80 border border-antiqueGold/25 text-parchment focus:outline-none focus:border-antiqueGold text-sm" />
+        </div>
+        <div>
+          <label for="staffPassword" class="block text-[10px] uppercase tracking-[0.22em] text-antiqueGold mb-1.5">Пароль</label>
+          <input type="password" id="staffPassword" required placeholder="••••••••" class="w-full px-4 py-3 rounded-xl bg-espressoCard/80 border border-antiqueGold/25 text-parchment focus:outline-none focus:border-antiqueGold text-sm" />
+        </div>
+        <p id="staffLoginError" class="text-xs text-red-300/90 hidden"></p>
+        <button type="submit" id="staffLoginSubmitBtn" class="btn-gold w-full py-3.5 rounded-full text-xs uppercase tracking-[0.22em] font-medium">
+          Войти в админ-панель
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================
+       DARK LUXURY ADMIN PANEL MODAL (3 TABS)
+  ========================================= -->
+  <div id="adminPanelModal" class="fixed inset-0 z-[100] hidden items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-md">
+    <div class="bg-emeraldDeep border border-antiqueGold/35 rounded-3xl w-full max-w-5xl max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
+      <!-- Admin Header -->
+      <div class="px-6 py-5 border-b border-antiqueGold/20 bg-emeraldVelvet/70 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <p class="text-[10px] uppercase tracking-[0.34em] text-antiqueGold">Maison Sable • Backoffice</p>
+          <h3 class="font-serif text-2xl sm:text-3xl text-parchment font-light">Панель управления</h3>
+        </div>
+        <div class="flex items-center gap-3">
+          <button type="button" id="adminLogoutBtn" class="btn-outline-gold px-4 py-2 rounded-full text-[11px] uppercase tracking-[0.16em]">
+            Выйти
+          </button>
+          <button type="button" id="closeAdminPanelBtn" class="p-2 rounded-full border border-antiqueGold/30 text-parchment hover:border-antiqueGold" aria-label="Закрыть панель">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Admin Tabs -->
+      <div class="px-6 py-3.5 border-b border-antiqueGold/15 bg-espressoDeep/70 flex flex-wrap gap-2">
+        <button type="button" class="admin-tab lux-tab is-active px-5 py-2.5 rounded-full text-xs uppercase tracking-[0.18em] border border-transparent" data-admin-tab="menu">
+          Меню
+        </button>
+        <button type="button" class="admin-tab lux-tab px-5 py-2.5 rounded-full text-xs uppercase tracking-[0.18em] glass-dark text-parchment" data-admin-tab="bookings">
+          Брони и заказы
+        </button>
+        <button type="button" class="admin-tab lux-tab px-5 py-2.5 rounded-full text-xs uppercase tracking-[0.18em] glass-dark text-parchment" data-admin-tab="promos">
+          Промокоды
+        </button>
+      </div>
+
+      <!-- Admin Content Area -->
+      <div class="flex-1 overflow-y-auto p-6 space-y-6">
+
+        <!-- TAB 1: MENU MANAGEMENT -->
+        <div id="adminTabMenu" class="space-y-6">
+          <form id="adminMenuForm" class="glass-espresso rounded-2xl p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <h4 id="adminMenuFormTitle" class="font-serif text-xl text-antiqueGold">Добавить позицию в меню</h4>
+              <button type="button" id="adminMenuCancelEditBtn" class="hidden text-xs uppercase tracking-[0.16em] text-sandMuted hover:text-parchment">Отменить правку</button>
+            </div>
+            <input type="hidden" id="adminItemId" />
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <input type="text" id="adminItemName" required placeholder="Название позиции *" class="px-3.5 py-2.5 rounded-xl bg-emeraldDeep/80 border border-antiqueGold/25 text-parchment text-sm focus:outline-none focus:border-antiqueGold" />
+              <select id="adminItemCategory" class="px-3.5 py-2.5 rounded-xl bg-emeraldDeep/90 border border-antiqueGold/25 text-parchment text-sm focus:outline-none focus:border-antiqueGold">
+                <option value="coffee">Авторский кофе</option>
+                <option value="matcha">Матча и чай</option>
+                <option value="pastry">Выпечка и десерты</option>
+              </select>
+              <input type="number" id="adminItemPrice" required min="1" placeholder="Цена (₽) *" class="px-3.5 py-2.5 rounded-xl bg-emeraldDeep/80 border border-antiqueGold/25 text-parchment text-sm focus:outline-none focus:border-antiqueGold" />
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <input type="text" id="adminItemDesc" placeholder="Описание и ноты вкуса" class="px-3.5 py-2.5 rounded-xl bg-emeraldDeep/80 border border-antiqueGold/25 text-parchment text-sm focus:outline-none focus:border-antiqueGold" />
+              <input type="url" id="adminItemImage" placeholder="URL фото (необязательно)" class="px-3.5 py-2.5 rounded-xl bg-emeraldDeep/80 border border-antiqueGold/25 text-parchment text-sm focus:outline-none focus:border-antiqueGold" />
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-4">
+              <label class="inline-flex items-center gap-2.5 text-xs text-parchment cursor-pointer">
+                <input type="checkbox" id="adminItemAvailable" checked class="accent-[#C5A572] w-4 h-4" />
+                <span>В наличии (снять галочку для стоп-листа)</span>
+              </label>
+              <button type="submit" id="adminMenuSaveBtn" class="btn-gold px-6 py-2.5 rounded-full text-xs uppercase tracking-[0.18em] font-medium">
+                Сохранить позицию
+              </button>
+            </div>
+          </form>
+
+          <div id="adminMenuList" class="space-y-3">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- TAB 2: BOOKINGS MANAGEMENT -->
+        <div id="adminTabBookings" class="hidden space-y-4">
+          <div class="flex items-center justify-between">
+            <h4 class="font-serif text-xl text-antiqueGold">Заявки на бронь и предзаказы</h4>
+            <button type="button" id="refreshBookingsBtn" class="btn-outline-gold px-4 py-2 rounded-full text-[11px] uppercase tracking-[0.16em]">Обновить</button>
+          </div>
+          <div id="adminBookingsList" class="space-y-3">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- TAB 3: PROMOCODES MANAGEMENT -->
+        <div id="adminTabPromos" class="hidden space-y-6">
+          <form id="adminPromoForm" class="glass-espresso rounded-2xl p-5 space-y-4">
+            <h4 class="font-serif text-xl text-antiqueGold">Создать промокод</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <input type="text" id="adminPromoCode" required placeholder="Код (напр. SABLE20) *" class="px-3.5 py-2.5 rounded-xl bg-emeraldDeep/80 border border-antiqueGold/25 text-parchment text-sm uppercase focus:outline-none focus:border-antiqueGold" />
+              <input type="number" id="adminPromoDiscount" required min="1" max="90" placeholder="Скидка (%) *" class="px-3.5 py-2.5 rounded-xl bg-emeraldDeep/80 border border-antiqueGold/25 text-parchment text-sm focus:outline-none focus:border-antiqueGold" />
+              <input type="date" id="adminPromoExpires" class="px-3.5 py-2.5 rounded-xl bg-emeraldDeep/80 border border-antiqueGold/25 text-parchment text-sm focus:outline-none focus:border-antiqueGold" />
+            </div>
+            <div class="flex justify-end">
+              <button type="submit" class="btn-gold px-6 py-2.5 rounded-full text-xs uppercase tracking-[0.18em] font-medium">
+                Создать промокод
+              </button>
+            </div>
+          </form>
+
+          <div id="adminPromosList" class="space-y-3">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================
+       DARK VELVET CONFIRMATION MODAL
+  ========================================= -->
+  <div id="confirmModal" class="fixed inset-0 z-[95] hidden items-center justify-center p-5 bg-black/75 backdrop-blur-sm">
+    <div class="bg-espressoCard border border-antiqueGold/35 rounded-3xl max-w-md w-full p-8 sm:p-10 text-center shadow-2xl">
+      <div class="w-12 h-12 rounded-full bg-emeraldVelvet border border-antiqueGold/40 text-antiqueGold flex items-center justify-center mx-auto mb-5">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+        </svg>
+      </div>
+      <p class="text-[10px] uppercase tracking-[0.34em] text-antiqueGold mb-2">Maison Sable</p>
+      <h3 class="font-serif text-3xl text-parchment font-light mb-3">Визит подтверждён</h3>
+      <p id="modalMessage" class="text-sm text-sandMuted/85 leading-relaxed font-light mb-8">
+        Мы уже готовим ваш столик в тихом зале Maison Sable.
+      </p>
+      <button
+        id="closeModalBtn"
+        type="button"
+        class="btn-gold px-8 py-3.5 rounded-full text-xs uppercase tracking-[0.22em] font-medium"
+      >
+        До встречи
+      </button>
+    </div>
+  </div>
+
+  <!-- Dark Gold Toast Notification -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[90] px-6 py-3 rounded-full bg-espressoCard border border-antiqueGold/45 text-parchment text-xs tracking-[0.16em] uppercase shadow-2xl opacity-0 pointer-events-none transition-all duration-300 translate-y-3">
+    Добавлено в предзаказ
+  </div>
+
+  <!-- =========================================
+       JAVASCRIPT LOGIC (SUPABASE + VK ID + ADMIN + DEMO MODE)
+  ========================================= -->
+  <script>
+    /**
+     * =========================================================
+     * КОНФИГУРАЦИЯ SUPABASE И VK ID (ТОЛЬКО ПУБЛИЧНЫЕ КЛЮЧИ!)
+     * Никаких секретных ключей (service_role) и паролей в коде нет.
+     * =========================================================
+     */
+    const SUPABASE_URL = 'https://ngyknsjktktyxhonpkta.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_035HVG5b669ff7MVHf_MDw_PWBlG0gU';
+    const VK_APP_ID = ''; // Укажите ID вашего приложения из кабинета VK ID
+
+    const IS_SUPABASE_CONFIGURED =
+      SUPABASE_URL &&
+      !SUPABASE_URL.includes('YOUR_PROJECT') &&
+      SUPABASE_ANON_KEY &&
+      !SUPABASE_ANON_KEY.includes('YOUR_PUBLIC_ANON_KEY') &&
+      typeof window.supabase !== 'undefined';
+
+    const supabaseClient = IS_SUPABASE_CONFIGURED
+      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+      : null;
+
+    // =========================================================
+    // DATA: MOOD SOMMELIER & DEFAULT DEMO MENU CATALOG
+    // =========================================================
+    // DATA: MOOD SOMMELIER & MENU CATALOG
+    // =========================================================
+    const MOOD_PAIRINGS = {
+      silk: {
+        setId: 'set-silk',
+        subtitle: 'Мягкое пробуждение',
+        title: 'Утренний шёлк',
+        drink: 'Раф Мадагаскарская ваниль',
+        dessert: 'Круассан на фермерском масле',
+        desc: 'Сливочная текстура с натуральной стручковой ванилью и тёплая хрустящая слойка — для неспешного начала дня.',
+        price: 890,
+        profile: { tenderness: 95, strength: 40, sweetness: 72 }
+      },
+      paris: {
+        setId: 'set-paris',
+        subtitle: 'Кинематографичный уют',
+        title: 'Дождливый Париж',
+        drink: 'Флэт уайт на Эфиопии Сидамо',
+        dessert: 'Тарт с тёмным ганашем и солью',
+        desc: 'Плотный бархатный эспрессо с нотами бергамота в паре с горьким бельгийским шоколадом и кристаллами флёр-де-сель.',
+        price: 940,
+        profile: { tenderness: 60, strength: 85, sweetness: 55 }
+      },
+      focus: {
+        setId: 'set-focus',
+        subtitle: 'Ясность ума',
+        title: 'Тихий фокус',
+        drink: 'Церемониальный Удзи-матча',
+        dessert: 'Финансье с фисташкой и лимоном',
+        desc: 'Чистый японский матча первого сбора даёт ровную энергию без суеты, а миндальный финансье подчёркивает травяные ноты.',
+        price: 920,
+        profile: { tenderness: 75, strength: 70, sweetness: 35 }
+      },
+      evening: {
+        setId: 'set-evening',
+        subtitle: 'Камерное удовольствие',
+        title: 'Сладкий вечер',
+        drink: 'Пряный латте «Солёный пекан»',
+        dessert: 'Шу с кремом пралине и карамелью',
+        desc: 'Тёплые ореховые оттенки, лёгкая дымка кардамона и воздушное заварное пирожное для неспешных разговоров при латунном свете.',
+        price: 960,
+        profile: { tenderness: 88, strength: 45, sweetness: 86 }
+      }
+    };
+
+    const MENU_DATA = {
+      coffee: [
+        {
+          id: 'c1',
+          name: 'Флэт Уайт Сидамо',
+          volume: '200 мл',
+          price: 420,
+          desc: 'Двойной ристретто на зерне светлой обжарки с шелковистой микропеной.',
+          notes: ['Бергамот', 'Тёмный какао']
+        },
+        {
+          id: 'c2',
+          name: 'Раф Мадагаскарская Ваниль',
+          volume: '250 мл',
+          price: 490,
+          desc: 'Сливки 10%, эспрессо и авторский сироп из настоящих стручков бурбонской ванили.',
+          notes: ['Сливочный', 'Нежный']
+        },
+        {
+          id: 'c3',
+          name: 'Пряный Латте «Солёный Пекан»',
+          volume: '300 мл',
+          price: 520,
+          desc: 'Домашняя паста из карамелизированного пекана, щепотка морской соли и бархатное молоко.',
+          notes: ['Орех пекан', 'Карамель']
+        },
+        {
+          id: 'c4',
+          name: 'Фильтр-кофе Колумбия Гейша',
+          volume: '250 мл',
+          price: 460,
+          desc: 'Чистый, прозрачный напиток ручного заваривания с цветочным послевкусием.',
+          notes: ['Жасмин', 'Белый персик']
+        }
+      ],
+      matcha: [
+        {
+          id: 'm1',
+          name: 'Церемониальный Удзи-Матча',
+          volume: '220 мл',
+          price: 510,
+          desc: 'Японский матча высшего грейда, взбитый бамбуковым венчиком на овсяном или миндальном молоке.',
+          notes: ['Умами', 'Свежая зелень']
+        },
+        {
+          id: 'm2',
+          name: 'Айс-Матча Кокос & Юдзу',
+          volume: '300 мл',
+          price: 540,
+          desc: 'Освежающий слоистый напиток на кокосовой воде с цитрусовым акцентом японского юдзу.',
+          notes: ['Цитрус', 'Освежающий']
+        },
+        {
+          id: 'm3',
+          name: 'Ходзича Латте',
+          volume: '250 мл',
+          price: 480,
+          desc: 'Обжаренный японский зелёный чай с мягкими нотами поджаренного фундука и карамели.',
+          notes: ['Без кофеина', 'Ореховый']
+        },
+        {
+          id: 'm4',
+          name: 'Тайваньский Улун Молочный',
+          volume: '450 мл',
+          price: 550,
+          desc: 'Подаётся в чугунном чайнике. Тонкий сливочный аромат и долгое медовое послевкусие.',
+          notes: ['Чайник', 'Спокойствие']
+        }
+      ],
+      pastry: [
+        {
+          id: 'p1',
+          name: 'Круассан на фермерском масле',
+          volume: '85 г',
+          price: 390,
+          desc: 'Хрустящая золотистая корочка и нежный слоистый мякиш. Выпекаем каждое утро в 07:30.',
+          notes: ['Классика', 'Тёплый']
+        },
+        {
+          id: 'p2',
+          name: 'Тарт Тёмный Ганаш & Соль',
+          volume: '110 г',
+          price: 520,
+          desc: 'Песочная основа с какао, плотный ганаш из шоколада 70% и кристаллы флёр-де-сель.',
+          notes: ['Шоколад 70%', 'Old Money']
+        },
+        {
+          id: 'p3',
+          name: 'Финансье Фисташка & Лимон',
+          volume: '90 г',
+          price: 440,
+          desc: 'Французский миндальный бисквит на топлёном масле с сицилийской фисташкой.',
+          notes: ['Фисташка', 'Лёгкий']
+        },
+        {
+          id: 'p4',
+          name: 'Шу Пралине & Солёная Карамель',
+          volume: '105 г',
+          price: 480,
+          desc: 'Хрустящий кракелин, нежный крем с фундучным пралине и текучий центр из карамели.',
+          notes: ['Хит', 'Пралине']
+        }
+      ]
+    };
+
+    let currentMood = 'silk';
+    let currentCategory = 'coffee';
+    let cart = [];
+    let currentUser = null;
+    let currentProfile = null;
+    let activePromo = null; // { id, code, discount_percent }
+    let authMode = 'login'; // 'login' | 'register'
+
+    // =========================================================
+    // HELPERS: PHONE NORMALIZATION & VK ID PKCE
+    // =========================================================
+    function cleanPhoneDigits(raw) {
+      let digits = String(raw || '').replace(/\D/g, '');
+      if (digits.length === 11 && digits.startsWith('8')) {
+        digits = '7' + digits.slice(1);
+      }
+      return digits;
+    }
+
+    function phoneToTechEmail(raw) {
+      const digits = cleanPhoneDigits(raw);
+      return digits ? `${digits}@sable.local` : '';
+    }
+
+    async function generatePKCE() {
+      const array = new Uint8Array(32);
+      crypto.getRandomValues(array);
+      const verifier = btoa(String.fromCharCode(...array))
+        .replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+      const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(verifier));
+      const challenge = btoa(String.fromCharCode(...new Uint8Array(hash)))
+        .replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+      return { verifier, challenge };
+    }
+
+    // =========================================================
+    // 1. IMMEDIATE CINEMATIC COFFEE-POUR PRELOADER + FAILSAFE
+    // =========================================================
+    let preloaderFinished = false;
+
+    function finishPreloader(immediate = false) {
+      if (preloaderFinished) return;
+      preloaderFinished = true;
+
+      const preloader = document.getElementById('preloader');
+      const streamGroup = document.getElementById('coffeeStreamGroup');
+
+      if (streamGroup) streamGroup.style.opacity = '0';
+
+      if (!preloader) {
+        document.body.classList.remove('preloader-lock', 'is-animating-in');
+        return;
+      }
+
+      if (immediate) {
+        preloader.classList.add('stage-fade', 'curtain-open');
+        document.body.classList.remove('preloader-lock', 'is-animating-in');
+        setTimeout(() => {
+          preloader.style.display = 'none';
+        }, 700);
+        return;
+      }
+
+      preloader.classList.add('stage-fade');
+
+      setTimeout(() => {
+        preloader.classList.add('curtain-open');
+        document.body.classList.remove('is-animating-in');
+      }, 220);
+
+      setTimeout(() => {
+        document.body.classList.remove('preloader-lock');
+        preloader.style.display = 'none';
+      }, 1150);
+    }
+
+    function startPreloader() {
+      const preloader = document.getElementById('preloader');
+      const fillGroup = document.getElementById('coffeeFillGroup');
+      const steamGroup = document.getElementById('steamGroup');
+      const bar = document.getElementById('preloaderBar');
+      const percentEl = document.getElementById('preloaderPercent');
+      const skipBtn = document.getElementById('skipPreloaderBtn');
+
+      if (skipBtn) {
+        skipBtn.addEventListener('click', () => finishPreloader(true));
+      }
+
+      if (!preloader) {
+        document.body.classList.remove('preloader-lock', 'is-animating-in');
+        return;
+      }
+
+      const duration = 1950; // ~2 seconds crisp espresso pour
+      const startTime = performance.now();
+
+      function tick(now) {
+        if (preloaderFinished) return;
+        const elapsed = now - startTime;
+        const rawProgress = Math.min(elapsed / duration, 1);
+        const eased = 1 - Math.pow(1 - rawProgress, 2.1);
+        const pct = Math.round(eased * 100);
+
+        const translateY = 74 - (eased * 70);
+        if (fillGroup) fillGroup.setAttribute('transform', `translate(0, ${translateY.toFixed(2)})`);
+        if (bar) bar.style.width = `${pct}%`;
+        if (percentEl) percentEl.textContent = `${String(pct).padStart(2, '0')}%`;
+
+        if (steamGroup && eased > 0.3) {
+          steamGroup.setAttribute('opacity', Math.min((eased - 0.3) * 1.5, 1).toFixed(2));
+        }
+
+        if (rawProgress < 1) {
+          requestAnimationFrame(tick);
+        } else {
+          finishPreloader(false);
+        }
+      }
+
+      requestAnimationFrame(tick);
+
+      // Guaranteed failsafe: NEVER allow preloader to stay stuck
+      setTimeout(() => {
+        if (!preloaderFinished) {
+          finishPreloader(true);
+        }
+      }, 2600);
+    }
+
+    // =========================================================
+    // 2. RENDER СОМЕЛЬЕ НАСТРОЕНИЯ
+    // =========================================================
+    const sommelierCard = document.getElementById('sommelierCard');
+    const moodButtons = document.querySelectorAll('.mood-btn');
+
+    function renderSommelier(moodKey) {
+      const data = MOOD_PAIRINGS[moodKey];
+      if (!data || !sommelierCard) return;
+
+      sommelierCard.innerHTML = `
+        <div class="fade-up-soft grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <div class="lg:col-span-7 space-y-5">
+            <div>
+              <p class="text-[10px] uppercase tracking-[0.3em] text-antiqueGold mb-1.5">${data.subtitle}</p>
+              <h3 class="font-serif text-3xl sm:text-4xl text-parchment font-light">${data.title}</h3>
+            </div>
+
+            <div class="space-y-2.5 pt-2 border-t border-antiqueGold/20">
+              <div class="flex items-center gap-3 text-sm sm:text-base">
+                <span class="text-antiqueGold text-xs uppercase tracking-[0.2em] w-20 shrink-0">Напиток</span>
+                <span class="text-parchment font-serif text-xl">${data.drink}</span>
+              </div>
+              <div class="flex items-center gap-3 text-sm sm:text-base">
+                <span class="text-antiqueGold text-xs uppercase tracking-[0.2em] w-20 shrink-0">Десерт</span>
+                <span class="text-parchment font-serif text-xl">${data.dessert}</span>
+              </div>
+            </div>
+
+            <p class="text-sm text-sandMuted/80 leading-relaxed font-light">
+              ${data.desc}
+            </p>
+          </div>
+
+          <div class="lg:col-span-5 space-y-6 bg-emeraldDeep/60 border border-antiqueGold/20 rounded-2xl p-6">
+            <p class="text-[10px] uppercase tracking-[0.28em] text-antiqueGold">Профиль вкуса</p>
+
+            <div class="space-y-4">
+              <div>
+                <div class="flex justify-between text-xs text-sandMuted mb-1.5">
+                  <span>Нежность</span>
+                  <span>${data.profile.tenderness}%</span>
+                </div>
+                <div class="h-1.5 rounded-full bg-espressoCard overflow-hidden">
+                  <div class="taste-bar-fill h-full rounded-full bg-antiqueGold" style="width: ${data.profile.tenderness}%"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs text-sandMuted mb-1.5">
+                  <span>Крепость</span>
+                  <span>${data.profile.strength}%</span>
+                </div>
+                <div class="h-1.5 rounded-full bg-espressoCard overflow-hidden">
+                  <div class="taste-bar-fill h-full rounded-full bg-antiqueGold" style="width: ${data.profile.strength}%"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs text-sandMuted mb-1.5">
+                  <span>Сладость</span>
+                  <span>${data.profile.sweetness}%</span>
+                </div>
+                <div class="h-1.5 rounded-full bg-espressoCard overflow-hidden">
+                  <div class="taste-bar-fill h-full rounded-full bg-antiqueGold" style="width: ${data.profile.sweetness}%"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-antiqueGold/15 flex items-center justify-between gap-4">
+              <div>
+                <p class="text-[10px] uppercase tracking-[0.2em] text-sandMuted/70">Сет-пара</p>
+                <p class="font-serif text-2xl text-parchment">${data.price} ₽</p>
+              </div>
+              <button
+                type="button"
+                onclick="addToCart('${data.setId}', 'Сет «${data.title}»', ${data.price})"
+                class="btn-gold px-5 py-3 rounded-full text-[11px] uppercase tracking-[0.18em] font-medium"
+              >
+                Добавить сет
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    moodButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const mood = btn.dataset.mood;
+        if (mood === currentMood) return;
+        currentMood = mood;
+
+        moodButtons.forEach(b => {
+          b.classList.remove('is-active', 'border-transparent');
+          b.classList.add('glass-dark', 'text-parchment');
+        });
+        btn.classList.remove('glass-dark', 'text-parchment');
+        btn.classList.add('is-active', 'border-transparent');
+
+        renderSommelier(currentMood);
+      });
+    });
+
+    // =========================================================
+    // 3. RENDER MENU + SPOTLIGHT HOVER TRACKING
+    // =========================================================
+    const menuGrid = document.getElementById('menuGrid');
+    const tabButtons = document.querySelectorAll('.menu-tab');
+
+    function renderMenu(category) {
+      if (!menuGrid) return;
+      const items = (MENU_DATA[category] || []).filter(i => i.is_available !== false);
+      menuGrid.innerHTML = '';
+
+      if (items.length === 0) {
+        menuGrid.innerHTML = `
+          <div class="md:col-span-2 text-center py-12 glass-espresso rounded-2xl">
+            <p class="font-serif italic text-2xl text-sandMuted/70">В этой категории пока нет доступных позиций</p>
+          </div>
+        `;
+        return;
+      }
+
+      items.forEach((item, idx) => {
+        const card = document.createElement('div');
+        card.className = 'spotlight-card fade-up-soft rounded-2xl p-6 flex flex-col justify-between gap-5';
+        card.style.animationDelay = `${idx * 60}ms`;
+
+        const notesList = Array.isArray(item.notes) ? item.notes : [];
+        const tagsHTML = notesList.map(note =>
+          `<span class="px-2.5 py-1 rounded-full bg-emeraldDeep/80 border border-antiqueGold/20 text-[10px] uppercase tracking-[0.15em] text-sandMuted">${note}</span>`
+        ).join('');
+
+        const imgHTML = item.image_url
+          ? `<div class="w-full h-44 rounded-xl overflow-hidden border border-antiqueGold/20 mb-2 img-fallback-dark"><img src="${item.image_url}" alt="${item.name}" class="w-full h-full object-cover" onerror="this.parentElement.style.display='none'" /></div>`
+          : '';
+
+        card.innerHTML = `
+          <div class="space-y-3">
+            ${imgHTML}
+            <div class="flex items-start justify-between gap-3">
+              <h3 class="font-serif text-2xl text-parchment font-normal leading-snug">
+                ${item.name}
+              </h3>
+              ${item.volume ? `<span class="text-[11px] uppercase tracking-[0.15em] text-antiqueGold/80 shrink-0 pt-1">${item.volume}</span>` : ''}
+            </div>
+            <p class="text-sm text-sandMuted/75 font-light leading-relaxed">
+              ${item.desc || item.description || ''}
+            </p>
+            ${tagsHTML ? `<div class="flex flex-wrap gap-2 pt-1">${tagsHTML}</div>` : ''}
+          </div>
+
+          <div class="flex items-center justify-between pt-4 border-t border-antiqueGold/15">
+            <span class="font-serif text-2xl text-antiqueGold font-medium">
+              ${item.price} ₽
+            </span>
+            <button
+              type="button"
+              onclick="addToCart('${item.id}', '${String(item.name).replace(/'/g, "\\'")}', ${item.price})"
+              class="btn-outline-gold px-4 py-2 rounded-full text-xs uppercase tracking-[0.16em]"
+            >
+              + В заказ
+            </button>
+          </div>
+        `;
+
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+          card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+        });
+
+        menuGrid.appendChild(card);
+      });
+    }
+
+    tabButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const cat = btn.dataset.category;
+        if (cat === currentCategory) return;
+        currentCategory = cat;
+
+        tabButtons.forEach(b => {
+          b.classList.remove('is-active', 'border-transparent');
+          b.classList.add('glass-dark', 'text-parchment');
+        });
+        btn.classList.remove('glass-dark', 'text-parchment');
+        btn.classList.add('is-active', 'border-transparent');
+
+        renderMenu(currentCategory);
+      });
+    });
+
+    // =========================================================
+    // 4. CART / PRE-ORDER DRAWER LOGIC
+    // =========================================================
+    const cartDrawer = document.getElementById('cartDrawer');
+    const cartBackdrop = document.getElementById('cartBackdrop');
+    const cartItemsContainer = document.getElementById('cartItemsContainer');
+    const cartBadge = document.getElementById('cartBadge');
+    const cartTotalPrice = document.getElementById('cartTotalPrice');
+    const proceedToReserveBtn = document.getElementById('proceedToReserveBtn');
+
+    function openCart() {
+      if (!cartDrawer || !cartBackdrop) return;
+      cartDrawer.classList.remove('translate-x-full');
+      cartBackdrop.classList.remove('opacity-0', 'pointer-events-none');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCart() {
+      if (!cartDrawer || !cartBackdrop) return;
+      cartDrawer.classList.add('translate-x-full');
+      cartBackdrop.classList.add('opacity-0', 'pointer-events-none');
+      document.body.style.overflow = '';
+    }
+
+    const openCartBtn = document.getElementById('openCartBtn');
+    const closeCartBtn = document.getElementById('closeCartBtn');
+    if (openCartBtn) openCartBtn.addEventListener('click', openCart);
+    if (closeCartBtn) closeCartBtn.addEventListener('click', closeCart);
+    if (cartBackdrop) cartBackdrop.addEventListener('click', closeCart);
+
+    window.addToCart = function(id, name, price) {
+      const existing = cart.find(i => i.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ id, name, price, qty: 1 });
+      }
+      renderCart();
+      showToast(`«${name}» добавлено`);
+
+      if (cartBadge) {
+        cartBadge.classList.add('scale-125');
+        setTimeout(() => cartBadge.classList.remove('scale-125'), 220);
+      }
+    };
+
+    window.updateQty = function(id, delta) {
+      const item = cart.find(i => i.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter(i => i.id !== id);
+      }
+      renderCart();
+    };
+
+    function renderCart() {
+      const totalItems = cart.reduce((sum, i) => sum + i.qty, 0);
+      const rawSum = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+      const discountPct = activePromo ? activePromo.discount_percent : 0;
+      const finalSum = Math.round(rawSum * (1 - discountPct / 100));
+
+      if (cartBadge) cartBadge.textContent = totalItems;
+      const oldPriceEl = document.getElementById('cartOldPrice');
+      if (oldPriceEl) {
+        if (discountPct > 0 && rawSum > 0) {
+          oldPriceEl.textContent = `${rawSum.toLocaleString('ru-RU')} ₽`;
+          oldPriceEl.classList.remove('hidden');
+        } else {
+          oldPriceEl.classList.add('hidden');
+        }
+      }
+      if (cartTotalPrice) cartTotalPrice.textContent = `${finalSum.toLocaleString('ru-RU')} ₽`;
+      if (proceedToReserveBtn) proceedToReserveBtn.disabled = cart.length === 0;
+      if (!cartItemsContainer) return;
+
+      if (cart.length === 0) {
+        cartItemsContainer.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-16">
+            <p class="font-serif italic text-2xl text-sandMuted/65 mb-2">Корзина пуста</p>
+            <p class="text-xs text-sandMuted/50 max-w-[230px] font-light">
+              Выберите сет у сомелье настроения или добавьте позиции из меню.
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      cartItemsContainer.innerHTML = cart.map(item => `
+        <div class="flex items-center justify-between gap-4 pb-4 border-b border-antiqueGold/15">
+          <div>
+            <h4 class="font-serif text-lg text-parchment leading-snug">${item.name}</h4>
+            <p class="text-xs text-antiqueGold/85 mt-0.5">${item.price} ₽</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <button
+              type="button"
+              onclick="updateQty('${item.id}', -1)"
+              class="w-7 h-7 rounded-full border border-antiqueGold/35 text-parchment hover:border-antiqueGold flex items-center justify-center text-sm"
+              aria-label="Уменьшить"
+            >−</button>
+            <span class="text-sm text-parchment w-4 text-center">${item.qty}</span>
+            <button
+              type="button"
+              onclick="updateQty('${item.id}', 1)"
+              class="w-7 h-7 rounded-full border border-antiqueGold/35 text-parchment hover:border-antiqueGold flex items-center justify-center text-sm"
+              aria-label="Увеличить"
+            >+</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    if (proceedToReserveBtn) {
+      proceedToReserveBtn.addEventListener('click', () => {
+        const notesField = document.getElementById('guestNotes');
+        if (cart.length > 0 && notesField) {
+          const summary = cart.map(i => `${i.name} × ${i.qty}`).join(', ');
+          const rawTotal = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+          const discountPct = activePromo ? activePromo.discount_percent : 0;
+          const finalTotal = Math.round(rawTotal * (1 - discountPct / 100));
+          const promoTxt = activePromo ? ` | Промокод: ${activePromo.code} (-${discountPct}%)` : '';
+          notesField.value = `Предзаказ: ${summary} (Итого: ${finalTotal} ₽${promoTxt})`;
+        }
+        if (activePromo) {
+          const reservePromoInput = document.getElementById('reservePromoInput');
+          if (reservePromoInput) reservePromoInput.value = activePromo.code;
+        }
+        closeCart();
+        const reserveSec = document.getElementById('reserve');
+        if (reserveSec) reserveSec.scrollIntoView({ behavior: 'smooth' });
+      });
+    }
+
+    // =========================================================
+    // 5. PROMOCODE VALIDATION (SUPABASE + DEMO FALLBACK)
+    // =========================================================
+    async function applyPromocode(rawCode, statusElId) {
+      const code = String(rawCode || '').trim().toUpperCase();
+      const statusEl = document.getElementById(statusElId);
+      const showStatus = (msg, isError = false) => {
+        if (!statusEl) return;
+        statusEl.textContent = msg;
+        statusEl.className = `text-xs font-light ${isError ? 'text-red-300/90' : 'text-antiqueGold'}`;
+        statusEl.classList.remove('hidden');
+      };
+
+      if (!code) {
+        activePromo = null;
+        renderCart();
+        showStatus('Введите промокод', true);
+        return;
+      }
+
+      if (!IS_SUPABASE_CONFIGURED) {
+        if (code === 'SABLE15' || code === 'DEMO10') {
+          activePromo = { id: 0, code, discount_percent: code === 'SABLE15' ? 15 : 10 };
+          renderCart();
+          showStatus(`Демо-промокод ${code} применён (−${activePromo.discount_percent}%)`);
+        } else {
+          showStatus('Демо-режим: используйте SABLE15 или подключите Supabase', true);
+        }
+        return;
+      }
+
+      if (!currentUser) {
+        showStatus('Войдите в «Кабинет», чтобы применить промокод', true);
+        openAccountModal();
+        return;
+      }
+
+      try {
+        const { data: promo, error } = await supabaseClient
+          .from('promocodes')
+          .select('*')
+          .eq('code', code)
+          .eq('is_active', true)
+          .maybeSingle();
+
+        if (error || !promo) {
+          showStatus('Промокод не найден или неактивен', true);
+          return;
+        }
+
+        if (promo.expires_at && new Date(promo.expires_at) < new Date()) {
+          showStatus('Срок действия промокода истёк', true);
+          return;
+        }
+
+        const { data: used } = await supabaseClient
+          .from('promo_usages')
+          .select('promo_id')
+          .eq('user_id', currentUser.id)
+          .eq('promo_id', promo.id)
+          .maybeSingle();
+
+        if (used) {
+          showStatus('Вы уже использовали этот промокод ранее', true);
+          return;
+        }
+
+        activePromo = { id: promo.id, code: promo.code, discount_percent: promo.discount_percent };
+        const cartInput = document.getElementById('cartPromoInput');
+        const resInput = document.getElementById('reservePromoInput');
+        if (cartInput) cartInput.value = promo.code;
+        if (resInput) resInput.value = promo.code;
+        renderCart();
+        showStatus(`Промокод ${promo.code} применён (−${promo.discount_percent}%)`);
+        showToast(`Скидка ${promo.discount_percent}% активирована`);
+      } catch (err) {
+        console.error(err);
+        showStatus('Ошибка проверки промокода', true);
+      }
+    }
+
+    const applyCartPromoBtn = document.getElementById('applyCartPromoBtn');
+    if (applyCartPromoBtn) {
+      applyCartPromoBtn.addEventListener('click', () => {
+        applyPromocode(document.getElementById('cartPromoInput')?.value, 'cartPromoStatus');
+      });
+    }
+    const applyReservePromoBtn = document.getElementById('applyReservePromoBtn');
+    if (applyReservePromoBtn) {
+      applyReservePromoBtn.addEventListener('click', () => {
+        applyPromocode(document.getElementById('reservePromoInput')?.value, 'reservePromoStatus');
+      });
+    }
+
+    // =========================================================
+    // 6. RESERVATION FORM (DIRECT TO SUPABASE `bookings` OR DEMO)
+    // =========================================================
+    const reservationForm = document.getElementById('reservationForm');
+    const submitReserveBtn = document.getElementById('submitReserveBtn');
+    const confirmModal = document.getElementById('confirmModal');
+    const modalMessage = document.getElementById('modalMessage');
+
+    if (reservationForm) {
+      reservationForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        const guestsStr = document.getElementById('guestCount').value;
+        const guestsNum = parseInt(guestsStr, 10) || 2;
+        const promoVal = activePromo ? activePromo.code : (document.getElementById('reservePromoInput')?.value.trim().toUpperCase() || null);
+
+        const bookingPayload = {
+          customer_name: document.getElementById('guestName').value.trim(),
+          phone: document.getElementById('guestContact').value.trim(),
+          booking_date: document.getElementById('reserveDate').value,
+          booking_time: document.getElementById('reserveTime').value,
+          guests: guestsNum,
+          pre_order: document.getElementById('guestNotes').value.trim(),
+          promo_code: promoVal,
+          status: 'new'
+        };
+
+        const originalText = submitReserveBtn ? submitReserveBtn.textContent : '';
+        if (submitReserveBtn) {
+          submitReserveBtn.disabled = true;
+          submitReserveBtn.textContent = 'Отправляем...';
+        }
+
+        try {
+          if (IS_SUPABASE_CONFIGURED) {
+            const { error } = await supabaseClient.from('bookings').insert([bookingPayload]);
+            if (error) throw error;
+
+            if (activePromo && activePromo.id && currentUser) {
+              await supabaseClient.from('promo_usages').insert([{
+                user_id: currentUser.id,
+                promo_id: activePromo.id
+              }]);
+            }
+          } else {
+            // Local Demo Mode persistence
+            const demoBookings = JSON.parse(localStorage.getItem('sable_demo_bookings') || '[]');
+            demoBookings.unshift({ id: Date.now(), ...bookingPayload, created_at: new Date().toISOString() });
+            localStorage.setItem('sable_demo_bookings', JSON.stringify(demoBookings));
+            await new Promise(resolve => setTimeout(resolve, 600));
+          }
+
+          if (modalMessage) {
+            modalMessage.textContent = `${bookingPayload.customer_name}, ждём вас ${bookingPayload.booking_date} в ${bookingPayload.booking_time} (${guestsStr}). Подтверждение отправлено на ${bookingPayload.phone}.`;
+          }
+          if (confirmModal) {
+            confirmModal.classList.remove('hidden');
+            confirmModal.classList.add('flex');
+          }
+
+          reservationForm.reset();
+          cart = [];
+          activePromo = null;
+          renderCart();
+        } catch (err) {
+          console.error('Ошибка отправки брони:', err);
+          showToast('Ошибка отправки. Проверьте соединение.');
+        } finally {
+          if (submitReserveBtn) {
+            submitReserveBtn.disabled = false;
+            submitReserveBtn.textContent = originalText;
+          }
+        }
+      });
+    }
+
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    if (closeModalBtn && confirmModal) {
+      closeModalBtn.addEventListener('click', () => {
+        confirmModal.classList.add('hidden');
+        confirmModal.classList.remove('flex');
+      });
+    }
+
+    // =========================================================
+    // 6. MOBILE MENU, TOAST, SCROLL REVEAL, PARALLAX
+    // =========================================================
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuIconOpen = document.getElementById('menuIconOpen');
+    const menuIconClose = document.getElementById('menuIconClose');
+
+    function toggleMobileMenu() {
+      if (!mobileMenu) return;
+      const isHidden = mobileMenu.classList.toggle('hidden');
+      if (menuIconOpen) menuIconOpen.classList.toggle('hidden', !isHidden);
+      if (menuIconClose) menuIconClose.classList.toggle('hidden', isHidden);
+    }
+
+    if (mobileMenuBtn) mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        if (mobileMenu && !mobileMenu.classList.contains('hidden')) toggleMobileMenu();
+      });
+    });
+
+    let toastTimeout;
+    function showToast(text) {
+      const toast = document.getElementById('toast');
+      if (!toast) return;
+      toast.textContent = text;
+      toast.classList.remove('opacity-0', 'translate-y-3');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-3');
+      }, 2200);
+    }
+
+    function initScrollReveal() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    }
+
+    function initParallax() {
+      const heroImg = document.getElementById('heroParallaxImg');
+      if (!heroImg) return;
+      window.addEventListener('scroll', () => {
+        if (document.body.classList.contains('is-animating-in')) return;
+        const y = window.scrollY;
+        if (y < 900) {
+          heroImg.style.transition = 'none';
+          heroImg.style.transform = `scale(1.04) translateY(${y * 0.05}px)`;
+        }
+      }, { passive: true });
+    }
+
+    // =========================================================
+    // 7. IMMEDIATE BOOTSTRAP (DOES NOT WAIT FOR window.load)
+    // =========================================================
+    // 7. SUPABASE MENU LOADER, GUEST ACCOUNT & VK ID
+    // =========================================================
+    async function loadMenuFromSupabase() {
+      if (!IS_SUPABASE_CONFIGURED) return;
+      try {
+        const { data, error } = await supabaseClient
+          .from('menu_items')
+          .select('*')
+          .order('sort_order', { ascending: true })
+          .order('id', { ascending: true });
+
+        if (!error && data && data.length > 0) {
+          MENU_DATA.coffee = [];
+          MENU_DATA.matcha = [];
+          MENU_DATA.pastry = [];
+          data.forEach(item => {
+            const cat = MENU_DATA[item.category] ? item.category : 'coffee';
+            MENU_DATA[cat].push(item);
+          });
+          renderMenu(currentCategory);
+        }
+      } catch (err) {
+        console.warn('Не удалось загрузить меню из Supabase, используется локальное:', err);
+      }
+    }
+
+    const accountModal = document.getElementById('accountModal');
+    const accountAuthView = document.getElementById('accountAuthView');
+    const accountProfileView = document.getElementById('accountProfileView');
+    const accountBtnLabel = document.getElementById('accountBtnLabel');
+
+    function openAccountModal() {
+      if (!accountModal) return;
+      updateAccountModalView();
+      accountModal.classList.remove('hidden');
+      accountModal.classList.add('flex');
+    }
+
+    function closeAccountModal() {
+      if (!accountModal) return;
+      accountModal.classList.add('hidden');
+      accountModal.classList.remove('flex');
+    }
+
+    function updateAccountModalView() {
+      if (currentUser) {
+        accountAuthView?.classList.add('hidden');
+        accountProfileView?.classList.remove('hidden');
+        const nameEl = document.getElementById('profileNameDisplay');
+        const phoneEl = document.getElementById('profilePhoneDisplay');
+        const adminBtn = document.getElementById('openAdminFromProfileBtn');
+        if (nameEl) nameEl.textContent = currentProfile?.full_name || 'Гость клуба';
+        if (phoneEl) phoneEl.textContent = currentProfile?.phone || '';
+        if (accountBtnLabel) accountBtnLabel.textContent = currentProfile?.full_name || 'Профиль';
+        if (adminBtn) adminBtn.classList.toggle('hidden', !currentProfile?.is_admin);
+      } else {
+        accountAuthView?.classList.remove('hidden');
+        accountProfileView?.classList.add('hidden');
+        if (accountBtnLabel) accountBtnLabel.textContent = 'Кабинет';
+      }
+    }
+
+    async function syncSession() {
+      if (!IS_SUPABASE_CONFIGURED) return;
+      const { data: { session } } = await supabaseClient.auth.getSession();
+      currentUser = session?.user || null;
+      if (currentUser) {
+        const { data: profile } = await supabaseClient
+          .from('profiles')
+          .select('*')
+          .eq('id', currentUser.id)
+          .maybeSingle();
+        currentProfile = profile || null;
+      } else {
+        currentProfile = null;
+      }
+      updateAccountModalView();
+    }
+
+    document.getElementById('openAccountBtn')?.addEventListener('click', openAccountModal);
+    document.getElementById('mobileAccountBtn')?.addEventListener('click', () => {
+      toggleMobileMenu();
+      openAccountModal();
+    });
+    document.getElementById('closeAccountModalBtn')?.addEventListener('click', closeAccountModal);
+
+    // Switch Login / Register tabs
+    const authTabLogin = document.getElementById('authTabLogin');
+    const authTabRegister = document.getElementById('authTabRegister');
+    const authNameWrap = document.getElementById('authNameWrap');
+    const authSubmitBtn = document.getElementById('authSubmitBtn');
+
+    function setAuthMode(mode) {
+      authMode = mode;
+      const isReg = mode === 'register';
+      authNameWrap?.classList.toggle('hidden', !isReg);
+      if (authSubmitBtn) authSubmitBtn.textContent = isReg ? 'Зарегистрироваться' : 'Войти';
+      if (authTabLogin && authTabRegister) {
+        authTabLogin.className = isReg
+          ? 'py-2 rounded-full text-xs uppercase tracking-[0.16em] text-sandMuted hover:text-parchment transition-all'
+          : 'py-2 rounded-full text-xs uppercase tracking-[0.16em] bg-antiqueGold text-emeraldDeep font-medium transition-all';
+        authTabRegister.className = isReg
+          ? 'py-2 rounded-full text-xs uppercase tracking-[0.16em] bg-antiqueGold text-emeraldDeep font-medium transition-all'
+          : 'py-2 rounded-full text-xs uppercase tracking-[0.16em] text-sandMuted hover:text-parchment transition-all';
+      }
+    }
+    authTabLogin?.addEventListener('click', () => setAuthMode('login'));
+    authTabRegister?.addEventListener('click', () => setAuthMode('register'));
+
+    // Guest Auth Submit
+    document.getElementById('guestAuthForm')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const errEl = document.getElementById('authFormError');
+      errEl?.classList.add('hidden');
+
+      if (!IS_SUPABASE_CONFIGURED) {
+        if (errEl) {
+          errEl.textContent = 'Демо-режим: вставьте SUPABASE_URL и SUPABASE_ANON_KEY в начало <script> для работы аккаунтов.';
+          errEl.classList.remove('hidden');
+        }
+        return;
+      }
+
+      const rawPhone = document.getElementById('authPhone').value;
+      const digits = cleanPhoneDigits(rawPhone);
+      const email = phoneToTechEmail(rawPhone);
+      const password = document.getElementById('authPassword').value;
+      const fullName = document.getElementById('authFullName')?.value.trim() || 'Гость';
+
+      if (digits.length < 10) {
+        if (errEl) { errEl.textContent = 'Введите корректный номер телефона'; errEl.classList.remove('hidden'); }
+        return;
+      }
+
+      try {
+        if (authMode === 'register') {
+          const { data, error } = await supabaseClient.auth.signUp({ email, password });
+          if (error) throw error;
+          if (data.user) {
+            await supabaseClient.from('profiles').insert([{ id: data.user.id, phone: digits, full_name: fullName }]);
+          }
+          await syncSession();
+          showToast('Добро пожаловать в Maison Sable');
+          closeAccountModal();
+        } else {
+          const { error } = await supabaseClient.auth.signInWithPassword({ email, password });
+          if (error) throw error;
+          await syncSession();
+          showToast('Вход выполнен');
+          closeAccountModal();
+        }
+      } catch (err) {
+        if (errEl) {
+          errEl.textContent = err.message || 'Ошибка авторизации. Проверьте номер и пароль.';
+          errEl.classList.remove('hidden');
+        }
+      }
+    });
+
+    // VK ID OAuth PKCE Trigger
+    document.getElementById('vkIdLoginBtn')?.addEventListener('click', async () => {
+      if (!VK_APP_ID) {
+        showToast('Укажите VK_APP_ID в конфигурации скрипта для входа через VK ID');
+        return;
+      }
+      const { verifier, challenge } = await generatePKCE();
+      sessionStorage.setItem('vk_pkce_verifier', verifier);
+      const redirectUri = encodeURIComponent(window.location.origin + window.location.pathname);
+      const state = Math.random().toString(36).slice(2);
+      const vkAuthUrl = `https://id.vk.com/authorize?response_type=code&client_id=${encodeURIComponent(VK_APP_ID)}&redirect_uri=${redirectUri}&state=${state}&code_challenge=${challenge}&code_challenge_method=S256&scope=vkid.personal_info`;
+      window.location.href = vkAuthUrl;
+    });
+
+    document.getElementById('guestLogoutBtn')?.addEventListener('click', async () => {
+      if (IS_SUPABASE_CONFIGURED) await supabaseClient.auth.signOut();
+      currentUser = null;
+      currentProfile = null;
+      activePromo = null;
+      updateAccountModalView();
+      renderCart();
+      closeAccountModal();
+      showToast('Вы вышли из аккаунта');
+    });
+
+    document.getElementById('openAdminFromProfileBtn')?.addEventListener('click', () => {
+      closeAccountModal();
+      openAdminPanel();
+    });
+
+    // =========================================================
+    // 8. HIDDEN ADMIN TRIGGERS & BACKOFFICE PANEL
+    // =========================================================
+    const staffLoginModal = document.getElementById('staffLoginModal');
+    const adminPanelModal = document.getElementById('adminPanelModal');
+
+    function triggerHiddenAdmin() {
+      if (!IS_SUPABASE_CONFIGURED) {
+        showToast('Демо-режим: вставьте ключи Supabase для входа в админ-панель');
+        return;
+      }
+      if (currentUser && currentProfile?.is_admin) {
+        openAdminPanel();
+      } else {
+        staffLoginModal?.classList.remove('hidden');
+        staffLoginModal?.classList.add('flex');
+      }
+    }
+
+    // Trigger 1: 5 fast clicks on footer logo
+    let footerClicks = 0;
+    let footerClickTimer = null;
+    document.getElementById('footerLogoTrigger')?.addEventListener('click', () => {
+      footerClicks += 1;
+      clearTimeout(footerClickTimer);
+      if (footerClicks >= 5) {
+        footerClicks = 0;
+        triggerHiddenAdmin();
+      } else {
+        footerClickTimer = setTimeout(() => { footerClicks = 0; }, 1400);
+      }
+    });
+
+    // Trigger 2: Ctrl + Shift + E hotkey
+    window.addEventListener('keydown', (e) => {
+      if (e.ctrlKey && e.shiftKey && (e.key === 'E' || e.key === 'e' || e.code === 'KeyE')) {
+        e.preventDefault();
+        triggerHiddenAdmin();
+      }
+    });
+
+    document.getElementById('closeStaffLoginBtn')?.addEventListener('click', () => {
+      staffLoginModal?.classList.add('hidden');
+      staffLoginModal?.classList.remove('flex');
+    });
+
+    document.getElementById('staffLoginForm')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const errEl = document.getElementById('staffLoginError');
+      errEl?.classList.add('hidden');
+
+      if (!IS_SUPABASE_CONFIGURED) {
+        if (errEl) { errEl.textContent = 'Сначала укажите ключи Supabase в коде.'; errEl.classList.remove('hidden'); }
+        return;
+      }
+
+      const email = phoneToTechEmail(document.getElementById('staffPhone').value);
+      const password = document.getElementById('staffPassword').value;
+
+      try {
+        const { error } = await supabaseClient.auth.signInWithPassword({ email, password });
+        if (error) throw error;
+        await syncSession();
+        if (!currentProfile?.is_admin) {
+          await supabaseClient.auth.signOut();
+          currentUser = null;
+          currentProfile = null;
+          updateAccountModalView();
+          throw new Error('У этого аккаунта нет прав администратора');
+        }
+        staffLoginModal?.classList.add('hidden');
+        staffLoginModal?.classList.remove('flex');
+        openAdminPanel();
+      } catch (err) {
+        if (errEl) {
+          errEl.textContent = err.message || 'Неверный телефон или пароль';
+          errEl.classList.remove('hidden');
+        }
+      }
+    });
+
+    function openAdminPanel() {
+      if (!adminPanelModal) return;
+      adminPanelModal.classList.remove('hidden');
+      adminPanelModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      loadAdminMenu();
+      loadAdminBookings();
+      loadAdminPromos();
+    }
+
+    function closeAdminPanel() {
+      if (!adminPanelModal) return;
+      adminPanelModal.classList.add('hidden');
+      adminPanelModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('closeAdminPanelBtn')?.addEventListener('click', closeAdminPanel);
+    document.getElementById('adminLogoutBtn')?.addEventListener('click', async () => {
+      if (IS_SUPABASE_CONFIGURED) await supabaseClient.auth.signOut();
+      currentUser = null;
+      currentProfile = null;
+      updateAccountModalView();
+      closeAdminPanel();
+      showToast('Сессия администратора завершена');
+    });
+
+    // Admin Tabs Switching
+    document.querySelectorAll('.admin-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        const target = tab.dataset.adminTab;
+        document.querySelectorAll('.admin-tab').forEach(t => {
+          t.classList.remove('is-active', 'border-transparent');
+          t.classList.add('glass-dark', 'text-parchment');
+        });
+        tab.classList.remove('glass-dark', 'text-parchment');
+        tab.classList.add('is-active', 'border-transparent');
+
+        document.getElementById('adminTabMenu')?.classList.toggle('hidden', target !== 'menu');
+        document.getElementById('adminTabBookings')?.classList.toggle('hidden', target !== 'bookings');
+        document.getElementById('adminTabPromos')?.classList.toggle('hidden', target !== 'promos');
+      });
+    });
+
+    // --- ADMIN TAB A: MENU CRUD ---
+    async function loadAdminMenu() {
+      const listEl = document.getElementById('adminMenuList');
+      if (!listEl || !IS_SUPABASE_CONFIGURED) return;
+      const { data, error } = await supabaseClient.from('menu_items').select('*').order('id', { ascending: true });
+      if (error) { listEl.innerHTML = `<p class="text-xs text-red-300">Ошибка загрузки: ${error.message}</p>`; return; }
+      if (!data || data.length === 0) {
+        listEl.innerHTML = `<p class="text-xs text-sandMuted/70">В таблице menu_items пока нет позиций. Добавьте первую выше.</p>`;
+        return;
+      }
+
+      listEl.innerHTML = data.map(item => `
+        <div class="glass-espresso rounded-xl p-4 flex flex-wrap items-center justify-between gap-4">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2.5">
+              <span class="font-serif text-xl text-parchment">${item.name}</span>
+              <span class="text-[10px] uppercase tracking-[0.16em] px-2 py-0.5 rounded-full ${item.is_available ? 'bg-emeraldVelvet text-antiqueGold' : 'bg-red-950/80 text-red-300'}">
+                ${item.is_available ? 'В наличии' : 'Стоп-лист'}
+              </span>
+            </div>
+            <p class="text-xs text-sandMuted/75">${item.category} • <span class="text-antiqueGold font-medium">${item.price} ₽</span></p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick='editAdminMenuItem(${JSON.stringify(item).replace(/'/g, "&apos;")})' class="btn-outline-gold px-3.5 py-1.5 rounded-full text-[11px] uppercase tracking-[0.14em]">Изменить</button>
+            <button type="button" onclick="toggleAdminMenuItem(${item.id}, ${!item.is_available})" class="btn-outline-gold px-3.5 py-1.5 rounded-full text-[11px] uppercase tracking-[0.14em]">${item.is_available ? 'В стоп' : 'Вернуть'}</button>
+            <button type="button" onclick="deleteAdminMenuItem(${item.id})" class="px-3.5 py-1.5 rounded-full border border-red-400/40 text-red-300 hover:bg-red-950/60 text-[11px] uppercase tracking-[0.14em]">Удалить</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    window.editAdminMenuItem = function(item) {
+      document.getElementById('adminItemId').value = item.id;
+      document.getElementById('adminItemName').value = item.name || '';
+      document.getElementById('adminItemCategory').value = item.category || 'coffee';
+      document.getElementById('adminItemPrice').value = item.price || '';
+      document.getElementById('adminItemDesc').value = item.description || '';
+      document.getElementById('adminItemImage').value = item.image_url || '';
+      document.getElementById('adminItemAvailable').checked = item.is_available !== false;
+      document.getElementById('adminMenuFormTitle').textContent = `Редактирование: ${item.name}`;
+      document.getElementById('adminMenuCancelEditBtn')?.classList.remove('hidden');
+    };
+
+    function resetAdminMenuForm() {
+      document.getElementById('adminMenuForm')?.reset();
+      document.getElementById('adminItemId').value = '';
+      document.getElementById('adminItemAvailable').checked = true;
+      document.getElementById('adminMenuFormTitle').textContent = 'Добавить позицию в меню';
+      document.getElementById('adminMenuCancelEditBtn')?.classList.add('hidden');
+    }
+    document.getElementById('adminMenuCancelEditBtn')?.addEventListener('click', resetAdminMenuForm);
+
+    document.getElementById('adminMenuForm')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!IS_SUPABASE_CONFIGURED) return;
+      const id = document.getElementById('adminItemId').value;
+      const payload = {
+        name: document.getElementById('adminItemName').value.trim(),
+        category: document.getElementById('adminItemCategory').value,
+        price: parseInt(document.getElementById('adminItemPrice').value, 10),
+        description: document.getElementById('adminItemDesc').value.trim(),
+        image_url: document.getElementById('adminItemImage').value.trim() || null,
+        is_available: document.getElementById('adminItemAvailable').checked
+      };
+      const req = id
+        ? supabaseClient.from('menu_items').update(payload).eq('id', id)
+        : supabaseClient.from('menu_items').insert([payload]);
+      const { error } = await req;
+      if (error) { showToast(`Ошибка: ${error.message}`); return; }
+      showToast(id ? 'Позиция обновлена' : 'Позиция добавлена');
+      resetAdminMenuForm();
+      await loadAdminMenu();
+      await loadMenuFromSupabase();
+    });
+
+    window.toggleAdminMenuItem = async function(id, nextState) {
+      if (!IS_SUPABASE_CONFIGURED) return;
+      await supabaseClient.from('menu_items').update({ is_available: nextState }).eq('id', id);
+      await loadAdminMenu();
+      await loadMenuFromSupabase();
+    };
+
+    window.deleteAdminMenuItem = async function(id) {
+      if (!IS_SUPABASE_CONFIGURED) return;
+      await supabaseClient.from('menu_items').delete().eq('id', id);
+      showToast('Позиция удалена');
+      await loadAdminMenu();
+      await loadMenuFromSupabase();
+    };
+
+    // --- ADMIN TAB B: BOOKINGS ---
+    async function loadAdminBookings() {
+      const listEl = document.getElementById('adminBookingsList');
+      if (!listEl || !IS_SUPABASE_CONFIGURED) return;
+      const { data, error } = await supabaseClient.from('bookings').select('*').order('created_at', { ascending: false }).limit(50);
+      if (error) { listEl.innerHTML = `<p class="text-xs text-red-300">Ошибка: ${error.message}</p>`; return; }
+      if (!data || data.length === 0) {
+        listEl.innerHTML = `<p class="text-xs text-sandMuted/70">Заявок пока нет.</p>`;
+        return;
+      }
+
+      listEl.innerHTML = data.map(b => `
+        <div class="glass-espresso rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-1 text-xs">
+            <p class="font-serif text-xl text-parchment">${b.customer_name} <span class="text-sm font-sans text-antiqueGold ml-2">${b.phone}</span></p>
+            <p class="text-sandMuted">Дата: <span class="text-parchment">${b.booking_date} в ${b.booking_time}</span> • Гостей: ${b.guests}</p>
+            ${b.pre_order ? `<p class="text-sandMuted/85">Заказ/пожелания: ${b.pre_order}</p>` : ''}
+            ${b.promo_code ? `<p class="text-antiqueGold">Промокод: ${b.promo_code}</p>` : ''}
+          </div>
+          <select onchange="updateBookingStatus(${b.id}, this.value)" class="px-3.5 py-2 rounded-xl bg-emeraldDeep border border-antiqueGold/35 text-parchment text-xs focus:outline-none">
+            <option value="new" ${b.status === 'new' ? 'selected' : ''}>Новая (new)</option>
+            <option value="confirmed" ${b.status === 'confirmed' ? 'selected' : ''}>Подтверждена (confirmed)</option>
+            <option value="done" ${b.status === 'done' ? 'selected' : ''}>Завершена (done)</option>
+            <option value="cancelled" ${b.status === 'cancelled' ? 'selected' : ''}>Отменена (cancelled)</option>
+          </select>
+        </div>
+      `).join('');
+    }
+
+    window.updateBookingStatus = async function(id, status) {
+      if (!IS_SUPABASE_CONFIGURED) return;
+      await supabaseClient.from('bookings').update({ status }).eq('id', id);
+      showToast('Статус брони обновлён');
+    };
+    document.getElementById('refreshBookingsBtn')?.addEventListener('click', loadAdminBookings);
+
+    // --- ADMIN TAB C: PROMOCODES ---
+    async function loadAdminPromos() {
+      const listEl = document.getElementById('adminPromosList');
+      if (!listEl || !IS_SUPABASE_CONFIGURED) return;
+      const { data, error } = await supabaseClient.from('promocodes').select('*').order('id', { ascending: false });
+      if (error) { listEl.innerHTML = `<p class="text-xs text-red-300">Ошибка: ${error.message}</p>`; return; }
+      if (!data || data.length === 0) {
+        listEl.innerHTML = `<p class="text-xs text-sandMuted/70">Промокодов пока нет.</p>`;
+        return;
+      }
+
+      listEl.innerHTML = data.map(p => `
+        <div class="glass-espresso rounded-xl p-4 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <p class="font-serif text-xl text-antiqueGold tracking-wider">${p.code} <span class="text-sm font-sans text-parchment ml-2">−${p.discount_percent}%</span></p>
+            <p class="text-xs text-sandMuted/75">${p.expires_at ? 'До ' + String(p.expires_at).slice(0, 10) : 'Бессрочный'} • ${p.is_active ? 'Активен' : 'Выключен'}</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="toggleAdminPromo(${p.id}, ${!p.is_active})" class="btn-outline-gold px-3.5 py-1.5 rounded-full text-[11px] uppercase tracking-[0.14em]">${p.is_active ? 'Выключить' : 'Включить'}</button>
+            <button type="button" onclick="deleteAdminPromo(${p.id})" class="px-3.5 py-1.5 rounded-full border border-red-400/40 text-red-300 hover:bg-red-950/60 text-[11px] uppercase tracking-[0.14em]">Удалить</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('adminPromoForm')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!IS_SUPABASE_CONFIGURED) return;
+      const code = document.getElementById('adminPromoCode').value.trim().toUpperCase();
+      const discount_percent = parseInt(document.getElementById('adminPromoDiscount').value, 10);
+      const expVal = document.getElementById('adminPromoExpires').value;
+      const expires_at = expVal ? new Date(expVal + 'T23:59:59Z').toISOString() : null;
+      const { error } = await supabaseClient.from('promocodes').insert([{ code, discount_percent, expires_at, is_active: true }]);
+      if (error) { showToast(`Ошибка: ${error.message}`); return; }
+      e.target.reset();
+      showToast(`Промокод ${code} создан`);
+      loadAdminPromos();
+    });
+
+    window.toggleAdminPromo = async function(id, nextState) {
+      if (!IS_SUPABASE_CONFIGURED) return;
+      await supabaseClient.from('promocodes').update({ is_active: nextState }).eq('id', id);
+      loadAdminPromos();
+    };
+
+    window.deleteAdminPromo = async function(id) {
+      if (!IS_SUPABASE_CONFIGURED) return;
+      await supabaseClient.from('promocodes').delete().eq('id', id);
+      showToast('Промокод удалён');
+      loadAdminPromos();
+    };
+
+    // =========================================================
+    // 9. IMMEDIATE BOOTSTRAP (DOES NOT WAIT FOR window.load)
+    // =========================================================
+    (function initApp() {
+      const dateInput = document.getElementById('reserveDate');
+      if (dateInput) {
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.min = today;
+        dateInput.value = today;
+      }
+
+      renderSommelier(currentMood);
+      renderMenu(currentCategory);
+      renderCart();
+      initScrollReveal();
+      initParallax();
+      startPreloader();
+
+      if (IS_SUPABASE_CONFIGURED) {
+        loadMenuFromSupabase();
+        syncSession().then(() => {
+          // Trigger 3: ?staff URL parameter
+          if (new URLSearchParams(window.location.search).has('staff')) {
+            triggerHiddenAdmin();
+          }
+        });
+      } else if (new URLSearchParams(window.location.search).has('staff')) {
+        setTimeout(() => triggerHiddenAdmin(), 2200);
+      }
+    })();
+  </script>
+</body>
+</html>
