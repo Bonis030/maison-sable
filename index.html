@@ -1171,6 +1171,9 @@
             </div>
           </div>
           <p id="reservePromoStatus" class="text-xs font-light hidden"></p>
+          <p id="reserveVkHint" class="text-[11px] text-sandMuted/65 font-light">
+            Для применения промокодов и начисления 1% кэшбэка баллами войдите через <button type="button" onclick="openAccountModal()" class="text-antiqueGold underline underline-offset-4 hover:text-parchment transition-colors">VK ID</button>.
+          </p>
 
           <div class="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-xs text-sandMuted/60 font-light">
@@ -1276,6 +1279,23 @@
         <p id="cartPromoStatus" class="text-[11px] font-light hidden"></p>
       </div>
 
+      <!-- Compact Loyalty Points Block -->
+      <div id="cartLoyaltyBlock" class="pt-2 border-t border-antiqueGold/15">
+        <!-- Logged-out subtle note -->
+        <p id="cartLoyaltyLoggedOutNote" class="text-[11px] text-sandMuted/70 font-light leading-relaxed">
+          Войдите через <button type="button" onclick="openAccountModal()" class="text-antiqueGold underline underline-offset-4 hover:text-parchment transition-colors">VK ID</button>, чтобы применять промокоды и копить 1% баллами.
+        </p>
+
+        <!-- Logged-in points toggle (shown when logged in and bonus_balance > 0) -->
+        <label id="cartLoyaltyToggleWrap" class="hidden items-center justify-between gap-3 cursor-pointer select-none py-1">
+          <span class="flex items-center gap-2.5">
+            <input type="checkbox" id="usePointsCheckbox" class="accent-[#C5A572] w-4 h-4 rounded cursor-pointer" />
+            <span class="text-xs text-parchment">Списать баллы</span>
+          </span>
+          <span id="cartPointsHint" class="text-[11px] text-antiqueGold font-light">Доступно: 0 ₽</span>
+        </label>
+      </div>
+
       <div class="flex items-center justify-between">
         <span class="text-xs uppercase tracking-[0.22em] text-sandMuted">Итого</span>
         <div class="text-right">
@@ -1294,7 +1314,7 @@
   </aside>
 
   <!-- =========================================
-       GUEST ACCOUNT MODAL (PHONE + PASSWORD + VK ID)
+       GUEST ACCOUNT MODAL (VK ID ONLY + VIRTUAL LOYALTY CARD)
   ========================================= -->
   <div id="accountModal" class="fixed inset-0 z-[95] hidden items-center justify-center p-4 sm:p-6 bg-black/75 backdrop-blur-sm">
     <div class="bg-espressoCard border border-antiqueGold/35 rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative max-h-[90vh] overflow-y-auto">
@@ -1304,44 +1324,17 @@
         </svg>
       </button>
 
-      <!-- Guest Logged Out View -->
-      <div id="accountAuthView">
-        <p class="text-[10px] uppercase tracking-[0.34em] text-antiqueGold mb-1">Cercle Privé</p>
-        <h3 class="font-serif text-3xl text-parchment font-light mb-5">Личный кабинет</h3>
-
-        <!-- Auth Mode Switch -->
-        <div class="grid grid-cols-2 gap-2 p-1 rounded-full bg-emeraldDeep/70 border border-antiqueGold/20 mb-6">
-          <button type="button" id="authTabLogin" class="py-2 rounded-full text-xs uppercase tracking-[0.16em] bg-antiqueGold text-emeraldDeep font-medium transition-all">
-            Вход
-          </button>
-          <button type="button" id="authTabRegister" class="py-2 rounded-full text-xs uppercase tracking-[0.16em] text-sandMuted hover:text-parchment transition-all">
-            Регистрация
-          </button>
+      <!-- Guest Logged Out View: VK ID Only -->
+      <div id="accountAuthView" class="space-y-6">
+        <div>
+          <p class="text-[10px] uppercase tracking-[0.34em] text-antiqueGold mb-1">Cercle Privé</p>
+          <h3 class="font-serif text-3xl text-parchment font-light">Личный кабинет</h3>
         </div>
 
-        <form id="guestAuthForm" class="space-y-4">
-          <div id="authNameWrap" class="hidden">
-            <label for="authFullName" class="block text-[10px] uppercase tracking-[0.22em] text-antiqueGold mb-1.5">Ваше имя</label>
-            <input type="text" id="authFullName" placeholder="Алина" class="w-full px-4 py-3 rounded-xl bg-emeraldDeep/70 border border-antiqueGold/25 text-parchment placeholder:text-sandMuted/40 focus:outline-none focus:border-antiqueGold text-sm" />
-          </div>
-          <div>
-            <label for="authPhone" class="block text-[10px] uppercase tracking-[0.22em] text-antiqueGold mb-1.5">Номер телефона *</label>
-            <input type="tel" id="authPhone" required placeholder="+7 (999) 123-45-67" class="w-full px-4 py-3 rounded-xl bg-emeraldDeep/70 border border-antiqueGold/25 text-parchment placeholder:text-sandMuted/40 focus:outline-none focus:border-antiqueGold text-sm" />
-          </div>
-          <div>
-            <label for="authPassword" class="block text-[10px] uppercase tracking-[0.22em] text-antiqueGold mb-1.5">Пароль *</label>
-            <input type="password" id="authPassword" required minlength="6" placeholder="Минимум 6 символов" class="w-full px-4 py-3 rounded-xl bg-emeraldDeep/70 border border-antiqueGold/25 text-parchment placeholder:text-sandMuted/40 focus:outline-none focus:border-antiqueGold text-sm" />
-          </div>
-          <p id="authFormError" class="text-xs text-red-300/90 hidden"></p>
-          <button type="submit" id="authSubmitBtn" class="btn-gold w-full py-3.5 rounded-full text-xs uppercase tracking-[0.22em] font-medium">
-            Войти
-          </button>
-        </form>
-
-        <div class="my-5 flex items-center gap-3">
-          <span class="h-[1px] flex-1 bg-antiqueGold/20"></span>
-          <span class="text-[10px] uppercase tracking-[0.22em] text-sandMuted/60">или</span>
-          <span class="h-[1px] flex-1 bg-antiqueGold/20"></span>
+        <div class="p-5 rounded-2xl bg-emeraldDeep/70 border border-antiqueGold/25 space-y-3 text-xs text-sandMuted/85 font-light leading-relaxed">
+          <p class="text-antiqueGold uppercase tracking-[0.22em] text-[10px]">Привилегии MAISON SABLE PRIVÉ</p>
+          <p>Виртуальная карта клуба с <span class="text-parchment">1% кэшбэком баллами</span> с каждого выполненного заказа (<span class="text-antiqueGold">1 балл = 1 ₽</span>) и доступ к закрытым промокодам.</p>
+          <p class="text-sandMuted/65">Обычный заказ и бронь столика доступны без входа — просто укажите имя и номер телефона.</p>
         </div>
 
         <!-- VK ID OAuth PKCE Button -->
@@ -1355,17 +1348,34 @@
         </button>
       </div>
 
-      <!-- Guest Logged In View -->
+      <!-- Guest Logged In View: Virtual Loyalty Card -->
       <div id="accountProfileView" class="hidden space-y-6">
         <div>
           <p class="text-[10px] uppercase tracking-[0.34em] text-antiqueGold mb-1">Участник клуба</p>
-          <h3 id="profileNameDisplay" class="font-serif text-3xl text-parchment font-light">Гость</h3>
-          <p id="profilePhoneDisplay" class="text-xs text-sandMuted/80 mt-1"></p>
+          <h3 class="font-serif text-3xl text-parchment font-light">Личный кабинет</h3>
         </div>
 
-        <div class="p-4 rounded-2xl bg-emeraldDeep/65 border border-antiqueGold/20 space-y-2 text-xs text-sandMuted/85 font-light">
-          <p class="text-antiqueGold uppercase tracking-[0.2em] text-[10px]">Привилегии</p>
-          <p>Вы можете применять клубные промокоды в корзине и при бронировании столика.</p>
+        <!-- Virtual Loyalty Card: MAISON SABLE PRIVÉ -->
+        <div class="relative overflow-hidden rounded-2xl p-6 bg-gradient-to-br from-emeraldVelvet via-emeraldDeep to-espressoDeep border border-antiqueGold/45 shadow-xl space-y-5">
+          <div class="absolute -top-12 -right-12 w-36 h-36 rounded-full bg-antiqueGold/15 blur-2xl pointer-events-none"></div>
+          <div class="flex items-start justify-between gap-3 relative z-10">
+            <div>
+              <p class="font-serif text-lg tracking-[0.2em] text-antiqueGold uppercase">MAISON SABLE PRIVÉ</p>
+              <p id="profileNameDisplay" class="text-sm text-parchment font-light mt-1">Гость клуба</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full border border-antiqueGold/35 bg-emeraldDeep/60 text-[10px] uppercase tracking-[0.18em] text-antiqueGold shrink-0">
+              Privé
+            </span>
+          </div>
+
+          <div class="relative z-10">
+            <p class="text-[10px] uppercase tracking-[0.24em] text-sandMuted/75">Баланс карты</p>
+            <p id="profileBonusDisplay" class="font-serif text-4xl text-parchment font-light mt-1">0 баллов</p>
+          </div>
+
+          <div class="pt-3 border-t border-antiqueGold/20 flex items-center justify-between text-[11px] text-sandMuted/80 font-light relative z-10">
+            <span>Кэшбэк 1% • 1 балл = 1 ₽</span>
+          </div>
         </div>
 
         <div class="flex flex-col gap-3">
@@ -1488,8 +1498,13 @@
 
         <!-- TAB 2: BOOKINGS MANAGEMENT -->
         <div id="adminTabBookings" class="hidden space-y-4">
-          <div class="flex items-center justify-between">
-            <h4 class="font-serif text-xl text-antiqueGold">Заявки на бронь и предзаказы</h4>
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h4 class="font-serif text-xl text-antiqueGold">Заявки на бронь и предзаказы</h4>
+              <p class="text-[11px] text-sandMuted/75 font-light mt-1">
+                При переводе статуса в «Завершена (done)» база Supabase автоматически начислит 1% кэшбэка на виртуальную карту клиента.
+              </p>
+            </div>
             <button type="button" id="refreshBookingsBtn" class="btn-outline-gold px-4 py-2 rounded-full text-[11px] uppercase tracking-[0.16em]">Обновить</button>
           </div>
           <div id="adminBookingsList" class="space-y-3">
@@ -1553,7 +1568,7 @@
   </div>
 
   <!-- =========================================
-       JAVASCRIPT LOGIC (SUPABASE + VK ID + ADMIN + DEMO MODE)
+       JAVASCRIPT LOGIC (SUPABASE + VK ID + LOYALTY + ADMIN)
   ========================================= -->
   <script>
     /**
@@ -1579,8 +1594,6 @@
 
     // =========================================================
     // DATA: MOOD SOMMELIER & DEFAULT DEMO MENU CATALOG
-    // =========================================================
-    // DATA: MOOD SOMMELIER & MENU CATALOG
     // =========================================================
     const MOOD_PAIRINGS = {
       silk: {
@@ -1736,7 +1749,7 @@
     let currentUser = null;
     let currentProfile = null;
     let activePromo = null; // { id, code, discount_percent }
-    let authMode = 'login'; // 'login' | 'register'
+    let useBonusPoints = false;
 
     // =========================================================
     // HELPERS: PHONE NORMALIZATION & VK ID PKCE
@@ -1763,6 +1776,17 @@
       const challenge = btoa(String.fromCharCode(...new Uint8Array(hash)))
         .replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
       return { verifier, challenge };
+    }
+
+    function calculateCartTotals() {
+      const rawSum = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+      const discountPct = activePromo ? activePromo.discount_percent : 0;
+      const afterPromo = Math.round(rawSum * (1 - discountPct / 100));
+      const discountAmount = Math.max(0, rawSum - afterPromo);
+      const availableBalance = currentUser && currentProfile ? Math.max(0, Number(currentProfile.bonus_balance || 0)) : 0;
+      const pointsToUse = (useBonusPoints && availableBalance > 0) ? Math.min(availableBalance, afterPromo) : 0;
+      const finalSum = Math.max(0, afterPromo - pointsToUse);
+      return { rawSum, discountPct, discountAmount, availableBalance, pointsToUse, finalSum };
     }
 
     // =========================================================
@@ -1823,7 +1847,7 @@
         return;
       }
 
-      const duration = 1950; // ~2 seconds crisp espresso pour
+      const duration = 1950;
       const startTime = performance.now();
 
       function tick(now) {
@@ -1851,7 +1875,6 @@
 
       requestAnimationFrame(tick);
 
-      // Guaranteed failsafe: NEVER allow preloader to stay stuck
       setTimeout(() => {
         if (!preloaderFinished) {
           finishPreloader(true);
@@ -2054,7 +2077,7 @@
     });
 
     // =========================================================
-    // 4. CART / PRE-ORDER DRAWER LOGIC
+    // 4. CART / PRE-ORDER DRAWER LOGIC + LOYALTY POINTS
     // =========================================================
     const cartDrawer = document.getElementById('cartDrawer');
     const cartBackdrop = document.getElementById('cartBackdrop');
@@ -2062,6 +2085,14 @@
     const cartBadge = document.getElementById('cartBadge');
     const cartTotalPrice = document.getElementById('cartTotalPrice');
     const proceedToReserveBtn = document.getElementById('proceedToReserveBtn');
+    const usePointsCheckbox = document.getElementById('usePointsCheckbox');
+
+    if (usePointsCheckbox) {
+      usePointsCheckbox.addEventListener('change', (e) => {
+        useBonusPoints = e.target.checked;
+        renderCart();
+      });
+    }
 
     function openCart() {
       if (!cartDrawer || !cartBackdrop) return;
@@ -2111,14 +2142,40 @@
 
     function renderCart() {
       const totalItems = cart.reduce((sum, i) => sum + i.qty, 0);
-      const rawSum = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
-      const discountPct = activePromo ? activePromo.discount_percent : 0;
-      const finalSum = Math.round(rawSum * (1 - discountPct / 100));
+      const { rawSum, discountPct, availableBalance, pointsToUse, finalSum } = calculateCartTotals();
 
       if (cartBadge) cartBadge.textContent = totalItems;
+
+      // Loyalty points block inside Cart Drawer
+      const loggedOutNote = document.getElementById('cartLoyaltyLoggedOutNote');
+      const toggleWrap = document.getElementById('cartLoyaltyToggleWrap');
+      const pointsHint = document.getElementById('cartPointsHint');
+
+      if (!currentUser) {
+        loggedOutNote?.classList.remove('hidden');
+        toggleWrap?.classList.add('hidden');
+        toggleWrap?.classList.remove('flex');
+        if (usePointsCheckbox) usePointsCheckbox.checked = false;
+        useBonusPoints = false;
+      } else if (availableBalance > 0) {
+        loggedOutNote?.classList.add('hidden');
+        toggleWrap?.classList.remove('hidden');
+        toggleWrap?.classList.add('flex');
+        if (pointsHint) {
+          pointsHint.textContent = useBonusPoints && pointsToUse > 0
+            ? `Спишется: −${pointsToUse.toLocaleString('ru-RU')} ₽ (из ${availableBalance.toLocaleString('ru-RU')})`
+            : `Доступно: ${availableBalance.toLocaleString('ru-RU')} б. (1 б. = 1 ₽)`;
+        }
+      } else {
+        loggedOutNote?.classList.add('hidden');
+        toggleWrap?.classList.add('hidden');
+        toggleWrap?.classList.remove('flex');
+        useBonusPoints = false;
+      }
+
       const oldPriceEl = document.getElementById('cartOldPrice');
       if (oldPriceEl) {
-        if (discountPct > 0 && rawSum > 0) {
+        if ((discountPct > 0 || pointsToUse > 0) && rawSum > 0 && finalSum < rawSum) {
           oldPriceEl.textContent = `${rawSum.toLocaleString('ru-RU')} ₽`;
           oldPriceEl.classList.remove('hidden');
         } else {
@@ -2171,11 +2228,10 @@
         const notesField = document.getElementById('guestNotes');
         if (cart.length > 0 && notesField) {
           const summary = cart.map(i => `${i.name} × ${i.qty}`).join(', ');
-          const rawTotal = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
-          const discountPct = activePromo ? activePromo.discount_percent : 0;
-          const finalTotal = Math.round(rawTotal * (1 - discountPct / 100));
+          const { discountPct, pointsToUse, finalSum } = calculateCartTotals();
           const promoTxt = activePromo ? ` | Промокод: ${activePromo.code} (-${discountPct}%)` : '';
-          notesField.value = `Предзаказ: ${summary} (Итого: ${finalTotal} ₽${promoTxt})`;
+          const pointsTxt = pointsToUse > 0 ? ` | Баллы: -${pointsToUse} ₽` : '';
+          notesField.value = `Предзаказ: ${summary} (Итого: ${finalSum} ₽${promoTxt}${pointsTxt})`;
         }
         if (activePromo) {
           const reservePromoInput = document.getElementById('reservePromoInput');
@@ -2219,7 +2275,7 @@
       }
 
       if (!currentUser) {
-        showStatus('Войдите в «Кабинет», чтобы применить промокод', true);
+        showStatus('Войдите через VK ID, чтобы применить промокод', true);
         openAccountModal();
         return;
       }
@@ -2296,8 +2352,10 @@
         const guestsStr = document.getElementById('guestCount').value;
         const guestsNum = parseInt(guestsStr, 10) || 2;
         const promoVal = activePromo ? activePromo.code : (document.getElementById('reservePromoInput')?.value.trim().toUpperCase() || null);
+        const { rawSum, discountAmount, pointsToUse } = calculateCartTotals();
 
         const bookingPayload = {
+          user_id: currentUser?.id || null,
           customer_name: document.getElementById('guestName').value.trim(),
           phone: document.getElementById('guestContact').value.trim(),
           booking_date: document.getElementById('reserveDate').value,
@@ -2305,6 +2363,9 @@
           guests: guestsNum,
           pre_order: document.getElementById('guestNotes').value.trim(),
           promo_code: promoVal,
+          total_amount: rawSum,
+          discount_amount: discountAmount,
+          points_used: pointsToUse,
           status: 'new'
         };
 
@@ -2326,7 +2387,6 @@
               }]);
             }
           } else {
-            // Local Demo Mode persistence
             const demoBookings = JSON.parse(localStorage.getItem('sable_demo_bookings') || '[]');
             demoBookings.unshift({ id: Date.now(), ...bookingPayload, created_at: new Date().toISOString() });
             localStorage.setItem('sable_demo_bookings', JSON.stringify(demoBookings));
@@ -2344,6 +2404,8 @@
           reservationForm.reset();
           cart = [];
           activePromo = null;
+          useBonusPoints = false;
+          if (usePointsCheckbox) usePointsCheckbox.checked = false;
           renderCart();
         } catch (err) {
           console.error('Ошибка отправки брони:', err);
@@ -2366,7 +2428,7 @@
     }
 
     // =========================================================
-    // 6. MOBILE MENU, TOAST, SCROLL REVEAL, PARALLAX
+    // MOBILE MENU, TOAST, SCROLL REVEAL, PARALLAX
     // =========================================================
     const mobileMenuBtn = document.getElementById('mobileMenuBtn');
     const mobileMenu = document.getElementById('mobileMenu');
@@ -2425,9 +2487,7 @@
     }
 
     // =========================================================
-    // 7. IMMEDIATE BOOTSTRAP (DOES NOT WAIT FOR window.load)
-    // =========================================================
-    // 7. SUPABASE MENU LOADER, GUEST ACCOUNT & VK ID
+    // 7. SUPABASE MENU LOADER, GUEST ACCOUNT (VK ID) & LOYALTY CARD
     // =========================================================
     async function loadMenuFromSupabase() {
       if (!IS_SUPABASE_CONFIGURED) return;
@@ -2458,12 +2518,12 @@
     const accountProfileView = document.getElementById('accountProfileView');
     const accountBtnLabel = document.getElementById('accountBtnLabel');
 
-    function openAccountModal() {
+    window.openAccountModal = function() {
       if (!accountModal) return;
       updateAccountModalView();
       accountModal.classList.remove('hidden');
       accountModal.classList.add('flex');
-    }
+    };
 
     function closeAccountModal() {
       if (!accountModal) return;
@@ -2472,21 +2532,29 @@
     }
 
     function updateAccountModalView() {
+      const reserveVkHint = document.getElementById('reserveVkHint');
+
       if (currentUser) {
         accountAuthView?.classList.add('hidden');
         accountProfileView?.classList.remove('hidden');
+        reserveVkHint?.classList.add('hidden');
+
         const nameEl = document.getElementById('profileNameDisplay');
-        const phoneEl = document.getElementById('profilePhoneDisplay');
+        const bonusEl = document.getElementById('profileBonusDisplay');
         const adminBtn = document.getElementById('openAdminFromProfileBtn');
+        const balance = Math.max(0, Number(currentProfile?.bonus_balance || 0));
+
         if (nameEl) nameEl.textContent = currentProfile?.full_name || 'Гость клуба';
-        if (phoneEl) phoneEl.textContent = currentProfile?.phone || '';
-        if (accountBtnLabel) accountBtnLabel.textContent = currentProfile?.full_name || 'Профиль';
+        if (bonusEl) bonusEl.textContent = `${balance.toLocaleString('ru-RU')} баллов`;
+        if (accountBtnLabel) accountBtnLabel.textContent = currentProfile?.is_admin ? 'Админ' : `${balance} б.`;
         if (adminBtn) adminBtn.classList.toggle('hidden', !currentProfile?.is_admin);
       } else {
         accountAuthView?.classList.remove('hidden');
         accountProfileView?.classList.add('hidden');
+        reserveVkHint?.classList.remove('hidden');
         if (accountBtnLabel) accountBtnLabel.textContent = 'Кабинет';
       }
+      renderCart();
     }
 
     async function syncSession() {
@@ -2513,79 +2581,6 @@
     });
     document.getElementById('closeAccountModalBtn')?.addEventListener('click', closeAccountModal);
 
-    // Switch Login / Register tabs
-    const authTabLogin = document.getElementById('authTabLogin');
-    const authTabRegister = document.getElementById('authTabRegister');
-    const authNameWrap = document.getElementById('authNameWrap');
-    const authSubmitBtn = document.getElementById('authSubmitBtn');
-
-    function setAuthMode(mode) {
-      authMode = mode;
-      const isReg = mode === 'register';
-      authNameWrap?.classList.toggle('hidden', !isReg);
-      if (authSubmitBtn) authSubmitBtn.textContent = isReg ? 'Зарегистрироваться' : 'Войти';
-      if (authTabLogin && authTabRegister) {
-        authTabLogin.className = isReg
-          ? 'py-2 rounded-full text-xs uppercase tracking-[0.16em] text-sandMuted hover:text-parchment transition-all'
-          : 'py-2 rounded-full text-xs uppercase tracking-[0.16em] bg-antiqueGold text-emeraldDeep font-medium transition-all';
-        authTabRegister.className = isReg
-          ? 'py-2 rounded-full text-xs uppercase tracking-[0.16em] bg-antiqueGold text-emeraldDeep font-medium transition-all'
-          : 'py-2 rounded-full text-xs uppercase tracking-[0.16em] text-sandMuted hover:text-parchment transition-all';
-      }
-    }
-    authTabLogin?.addEventListener('click', () => setAuthMode('login'));
-    authTabRegister?.addEventListener('click', () => setAuthMode('register'));
-
-    // Guest Auth Submit
-    document.getElementById('guestAuthForm')?.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const errEl = document.getElementById('authFormError');
-      errEl?.classList.add('hidden');
-
-      if (!IS_SUPABASE_CONFIGURED) {
-        if (errEl) {
-          errEl.textContent = 'Демо-режим: вставьте SUPABASE_URL и SUPABASE_ANON_KEY в начало <script> для работы аккаунтов.';
-          errEl.classList.remove('hidden');
-        }
-        return;
-      }
-
-      const rawPhone = document.getElementById('authPhone').value;
-      const digits = cleanPhoneDigits(rawPhone);
-      const email = phoneToTechEmail(rawPhone);
-      const password = document.getElementById('authPassword').value;
-      const fullName = document.getElementById('authFullName')?.value.trim() || 'Гость';
-
-      if (digits.length < 10) {
-        if (errEl) { errEl.textContent = 'Введите корректный номер телефона'; errEl.classList.remove('hidden'); }
-        return;
-      }
-
-      try {
-        if (authMode === 'register') {
-          const { data, error } = await supabaseClient.auth.signUp({ email, password });
-          if (error) throw error;
-          if (data.user) {
-            await supabaseClient.from('profiles').insert([{ id: data.user.id, phone: digits, full_name: fullName }]);
-          }
-          await syncSession();
-          showToast('Добро пожаловать в Maison Sable');
-          closeAccountModal();
-        } else {
-          const { error } = await supabaseClient.auth.signInWithPassword({ email, password });
-          if (error) throw error;
-          await syncSession();
-          showToast('Вход выполнен');
-          closeAccountModal();
-        }
-      } catch (err) {
-        if (errEl) {
-          errEl.textContent = err.message || 'Ошибка авторизации. Проверьте номер и пароль.';
-          errEl.classList.remove('hidden');
-        }
-      }
-    });
-
     // VK ID OAuth PKCE Trigger
     document.getElementById('vkIdLoginBtn')?.addEventListener('click', async () => {
       if (!VK_APP_ID) {
@@ -2605,8 +2600,9 @@
       currentUser = null;
       currentProfile = null;
       activePromo = null;
+      useBonusPoints = false;
+      if (usePointsCheckbox) usePointsCheckbox.checked = false;
       updateAccountModalView();
-      renderCart();
       closeAccountModal();
       showToast('Вы вышли из аккаунта');
     });
@@ -2848,6 +2844,7 @@
             <p class="font-serif text-xl text-parchment">${b.customer_name} <span class="text-sm font-sans text-antiqueGold ml-2">${b.phone}</span></p>
             <p class="text-sandMuted">Дата: <span class="text-parchment">${b.booking_date} в ${b.booking_time}</span> • Гостей: ${b.guests}</p>
             ${b.pre_order ? `<p class="text-sandMuted/85">Заказ/пожелания: ${b.pre_order}</p>` : ''}
+            ${b.total_amount ? `<p class="text-parchment">Сумма: <span class="text-antiqueGold">${b.total_amount} ₽</span>${b.points_used ? ` • Списано баллов: −${b.points_used} ₽` : ''}</p>` : ''}
             ${b.promo_code ? `<p class="text-antiqueGold">Промокод: ${b.promo_code}</p>` : ''}
           </div>
           <select onchange="updateBookingStatus(${b.id}, this.value)" class="px-3.5 py-2 rounded-xl bg-emeraldDeep border border-antiqueGold/35 text-parchment text-xs focus:outline-none">
@@ -2863,7 +2860,7 @@
     window.updateBookingStatus = async function(id, status) {
       if (!IS_SUPABASE_CONFIGURED) return;
       await supabaseClient.from('bookings').update({ status }).eq('id', id);
-      showToast('Статус брони обновлён');
+      showToast(status === 'done' ? 'Статус «Завершена» — 1% кэшбэка начислен' : 'Статус брони обновлён');
     };
     document.getElementById('refreshBookingsBtn')?.addEventListener('click', loadAdminBookings);
 
